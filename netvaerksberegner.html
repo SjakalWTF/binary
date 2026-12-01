@@ -92,6 +92,7 @@ body.dark-mode .note{border-color:#ffffff18;border-left-color:#58b7ae;background
     <div class="twocol">
       <div class="result-card"><div class="result-label">Netværksadresse · decimal</div><div class="result-value" id="networkDecimal">192.168.10.128</div></div>
       <div class="result-card"><div class="result-label">Præfiks · antal netværksbits</div><div class="result-value" id="prefixResult">/26 <span class="right-label">26 bits</span></div></div>
+      <div class="result-card"><div class="result-label">Standardgateway · første brugbare adresse</div><div class="result-value" id="gatewayAddress">192.168.10.129</div></div>
     </div>
     <div class="divider"></div>
     <div class="section-title"><span class="step">2</span><h2>Se omregning og AND-beregning</h2></div>
@@ -158,7 +159,7 @@ function updateNetwork(){
   try{
     const ip=parseIPv4($('#hostIp').value,false).octets, mask=parseMask($('#subnet').value);
     const net=ip.map((n,i)=>n&mask.octets[i]);
-    $('#netError').textContent='';$('#networkDecimal').textContent=dec(net);$('#prefixResult').innerHTML=`/${mask.prefix} <span class="right-label">${mask.prefix} bits</span>`;
+    $('#netError').textContent='';$('#networkDecimal').textContent=dec(net);$('#gatewayAddress').textContent=mask.prefix<=30?dec(net.map((n,i)=>n + (i===3 ? 1 : 0))):'Ikke tilgængelig';$('#prefixResult').innerHTML=`/${mask.prefix} <span class="right-label">${mask.prefix} bits</span>`;
     $('#tableIp').textContent=dec(ip);$('#tableMask').textContent=dec(mask.octets);$('#tableNetwork').textContent=dec(net);
     $('#binaryIp').innerHTML=groups(ip);$('#binaryMask').innerHTML=groups(mask.octets);$('#binaryNetwork').innerHTML=groups(net);
     $('#andFormula').innerHTML=`<b>IP</b> &nbsp; ${groups(ip)}<br><b>Maske</b> ${groups(mask.octets)}<br><b>AND</b> &nbsp; ${groups(net)}`;
