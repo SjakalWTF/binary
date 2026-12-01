@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#edf3fa">
+<title>Netværksværkstedet · IPv4 beregner</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#17263d;--muted:#60748e;--line:rgba(255,255,255,.76);--blue:#2878db;--blue-deep:#1558ae;
+  --glass:rgba(255,255,255,.66);--glass-strong:rgba(255,255,255,.82);--cyan:#087d81;--red:#b63445;--green:#16774a;
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;position:relative;isolation:isolate;overflow-x:hidden;color:var(--ink);background:linear-gradient(145deg,#eaf2fb 0%,#f7f8fc 46%,#edf4f6 100%)}
+body:before,body:after{content:"";position:fixed;z-index:-1;width:42vw;height:42vw;min-width:340px;min-height:340px;border-radius:50%;filter:blur(70px);opacity:.48;pointer-events:none}
+body:before{top:-16vw;left:-9vw;background:radial-gradient(circle,#9bd9ff 0%,#a6c8ff 35%,transparent 72%)}
+body:after{right:-12vw;bottom:-17vw;background:radial-gradient(circle,#b8eddc 0%,#c7dcff 38%,transparent 72%)}
+.wrap{position:relative;z-index:1;max-width:1120px;padding:38px 24px 64px;margin:auto}
+.topline{display:flex;align-items:center;gap:10px;color:#386b9d;font-size:.74rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.logo{width:32px;height:32px;border:1px solid rgba(255,255,255,.85);border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.72);box-shadow:0 4px 14px #667d9a24;color:#2464a4;font-size:17px;backdrop-filter:blur(12px)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;margin:20px 0 29px}
+.hero h1{font-size:clamp(2rem,4vw,3.35rem);letter-spacing:-.055em;line-height:1.04;margin:0 0 13px;font-weight:760;color:#142641}
+.hero p{color:#5d7087;max-width:700px;margin:0;font-size:1.02rem}
+.hero-mark{font:750 .82rem/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:#315b86;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.56);padding:13px 16px;border-radius:16px;box-shadow:0 7px 22px #48658912;backdrop-filter:blur(18px);white-space:nowrap}
+.tabs{display:inline-flex;gap:5px;margin-bottom:17px;padding:5px;border:1px solid rgba(255,255,255,.86);border-radius:15px;background:rgba(255,255,255,.48);box-shadow:0 6px 22px #62789913;backdrop-filter:blur(18px)}
+.tab{color:#61748c;padding:9px 15px;border:1px solid transparent;border-radius:11px;background:transparent;font:650 .9rem -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.tab:hover{color:#244e7a;background:#ffffff65}.tab.active{color:#fff;background:linear-gradient(180deg,#408de5,#2472ce);border-color:#ffffff72;box-shadow:0 4px 12px #397dcc42,inset 0 1px #ffffff5e}
+.panel{background:rgba(255,255,255,.57);border:1px solid rgba(255,255,255,.88);border-radius:25px;padding:25px;box-shadow:0 18px 55px #405d7c1c,0 2px 8px #4662810b,inset 0 1px #ffffffad;backdrop-filter:blur(26px) saturate(1.35);-webkit-backdrop-filter:blur(26px) saturate(1.35)}
+.panel h2{margin:0;font-size:1.22rem;letter-spacing:-.025em;color:#1b2f4b}.lede{color:#62758d;margin:7px 0 20px;font-size:.94rem}.lede code{padding:2px 6px;border-radius:6px;color:#285d9a;background:#e6effa;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;color:#344a65;font-size:.82rem;font-weight:700;margin-bottom:7px}
+.field input,.field select{width:100%;min-height:47px;border:1px solid rgba(137,160,188,.32);border-radius:13px;background:rgba(255,255,255,.76);color:#152943;padding:11px 13px;font:550 1rem ui-monospace,SFMono-Regular,Menlo,monospace;outline:none;box-shadow:inset 0 1px 2px #526b8710,0 2px 6px #526b8708;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus{border-color:#6aa7eb;box-shadow:0 0 0 4px #4e97e927,0 3px 10px #50719a12}
+.hint{font-size:.77rem;color:#71839a;margin:6px 0 0}.error{color:var(--red);font-size:.86rem;min-height:1.4em;margin-top:8px}
+.result-card{background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(245,249,255,.52));border:1px solid rgba(255,255,255,.95);border-radius:18px;padding:16px 18px;min-height:94px;box-shadow:0 7px 22px #496b9010,inset 0 1px #fff}
+.result-label{font-size:.72rem;color:#687d96;text-transform:uppercase;letter-spacing:.085em;font-weight:800}.result-value{font:700 clamp(1.05rem,2.4vw,1.42rem)/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#1d3c62;overflow-wrap:anywhere;margin-top:7px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}.divider{height:1px;background:linear-gradient(90deg,transparent,#9eafc533 10%,#9eafc533 90%,transparent);margin:23px 0}.section-title{display:flex;align-items:center;gap:9px;margin-bottom:15px}.step{width:26px;height:26px;border:1px solid #ffffff;border-radius:9px;color:#226c9f;background:linear-gradient(145deg,#e3f6f7,#edf3ff);display:grid;place-items:center;font-size:.8rem;font-weight:800;box-shadow:0 3px 9px #456c8b15}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.preset{border:1px solid rgba(255,255,255,.92);background:rgba(255,255,255,.58);color:#49617d;padding:7px 11px;border-radius:999px;font:650 .79rem -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;box-shadow:0 3px 10px #4964870c;transition:transform .15s,border-color .15s,background .15s,color .15s}.preset:hover{transform:translateY(-1px);border-color:#a8cdf2;background:#fff;color:#1d66b0}
+.table-wrap{overflow:auto;border:1px solid rgba(255,255,255,.9);border-radius:16px;margin-top:17px;background:rgba(255,255,255,.42);box-shadow:0 5px 16px #4864870d}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid rgba(133,155,183,.17);vertical-align:middle}th{font-size:.7rem;color:#71839a;text-transform:uppercase;letter-spacing:.08em;background:rgba(240,246,253,.68)}tr:last-child td{border-bottom:0}td:first-child{color:#364e6a;font-weight:700;width:155px}.binary{font:550 .87rem/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#3e5878;overflow-wrap:anywhere}.network-cell{color:#087d81;font-weight:750}.octets{display:inline-flex;gap:6px;flex-wrap:wrap}.oct{padding:3px 6px;border-radius:6px;background:rgba(221,235,250,.8);color:#405a79}.oct strong{color:#087d81}
+.formula{border:1px solid rgba(255,255,255,.85);background:rgba(239,246,253,.61);border-radius:15px;padding:13px 15px;margin-top:14px;color:#4a607b;font-size:.88rem;box-shadow:inset 0 1px #fff8}.formula b{color:#2564a3}
+.copy-button{border:1px solid rgba(255,255,255,.95);background:linear-gradient(180deg,#fff,#edf5ff);color:#2669ad;border-radius:10px;padding:9px 13px;font:700 .83rem -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;box-shadow:0 3px 9px #42658b18,inset 0 1px #fff;transition:transform .15s,box-shadow .15s,background .15s}.copy-button:hover{background:#fff;box-shadow:0 5px 13px #42658b24,inset 0 1px #fff;transform:translateY(-1px)}.copy-button:active{transform:translateY(0)}.copy-button.small{padding:5px 8px;font-size:.7rem;margin-left:7px;vertical-align:middle;white-space:nowrap}.copy-status{font-size:.82rem;color:var(--green);min-height:1.3em;padding:2px 2px}.explain{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.note{border:1px solid rgba(255,255,255,.8);border-left:3px solid #57a9a7;background:rgba(235,248,247,.54);padding:11px 13px;border-radius:5px 13px 13px 5px;color:#506981;font-size:.86rem}.note strong{color:#087d81}.footer{margin-top:20px;text-align:center;color:#71839a;font-size:.77rem}.hidden{display:none!important}.single{max-width:680px}.right-label{color:#087d81;font-size:.78rem;font-weight:750}
+button:focus-visible{outline:3px solid #438ee0;outline-offset:3px}
+
+.theme-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.92);border-radius:999px;background:rgba(255,255,255,.6);color:#395a7f;font:650 .8rem -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;box-shadow:0 4px 14px #667d9a18;backdrop-filter:blur(16px);transition:transform .15s,background .15s}
+.theme-toggle:hover{transform:translateY(-1px);background:rgba(255,255,255,.86)}.theme-toggle span:first-child{font-size:1rem}
+body.dark-mode{color-scheme:dark;color:#e5edf8;background:linear-gradient(145deg,#101726 0%,#111b2b 48%,#101e27 100%)}
+body.dark-mode:before{opacity:.27;background:radial-gradient(circle,#284c79 0%,#263d6e 35%,transparent 72%)}body.dark-mode:after{opacity:.23;background:radial-gradient(circle,#1e625e 0%,#2a4674 38%,transparent 72%)}
+body.dark-mode .topline{color:#a6c8ed}body.dark-mode .logo{border-color:#ffffff20;background:#ffffff12;color:#b9d8fa;box-shadow:0 4px 14px #0003}
+body.dark-mode .theme-toggle{border-color:#ffffff24;background:#ffffff12;color:#d9e8fb;box-shadow:0 4px 16px #0003}body.dark-mode .theme-toggle:hover{background:#ffffff1f}
+body.dark-mode .hero h1{color:#f0f5fc}body.dark-mode .hero p{color:#a8b8cd}body.dark-mode .hero-mark{color:#b4cee9;border-color:#ffffff20;background:#ffffff10;box-shadow:0 7px 22px #0002}
+body.dark-mode .tabs{border-color:#ffffff1c;background:#ffffff0b;box-shadow:0 6px 22px #0002}body.dark-mode .tab{color:#a8b8cd}body.dark-mode .tab:hover{color:#e8f2ff;background:#ffffff12}body.dark-mode .tab.active{color:#fff;background:linear-gradient(180deg,#438fe5,#2169be);border-color:#ffffff2e}
+body.dark-mode .panel{background:rgba(19,31,49,.73);border-color:#ffffff20;box-shadow:0 18px 55px #0004,0 2px 8px #0002,inset 0 1px #ffffff16}body.dark-mode .panel h2{color:#e9f1fb}body.dark-mode .lede{color:#a8b8cd}body.dark-mode .lede code{color:#acd3ff;background:#ffffff12}
+body.dark-mode .field label{color:#c6d4e6}body.dark-mode .field input,body.dark-mode .field select{border-color:#ffffff25;background:rgba(9,17,29,.72);color:#edf4fd;box-shadow:inset 0 1px 2px #0003,0 2px 6px #0002}body.dark-mode .field input:focus,body.dark-mode .field select:focus{border-color:#70aef0;box-shadow:0 0 0 4px #4e97e927,0 3px 10px #0003}body.dark-mode .hint{color:#91a5bf}
+body.dark-mode .result-card{background:linear-gradient(145deg,rgba(35,51,73,.8),rgba(22,35,55,.72));border-color:#ffffff20;box-shadow:0 7px 22px #0003,inset 0 1px #ffffff12}body.dark-mode .result-label{color:#a7bad1}body.dark-mode .result-value{color:#e4f0ff}
+body.dark-mode .divider{background:linear-gradient(90deg,transparent,#ffffff20 10%,#ffffff20 90%,transparent)}body.dark-mode .step{border-color:#ffffff24;color:#a6edeb;background:linear-gradient(145deg,#1d464c,#243958);box-shadow:0 3px 9px #0003}
+body.dark-mode .preset{border-color:#ffffff20;background:#ffffff0d;color:#c0cfe2;box-shadow:0 3px 10px #0002}body.dark-mode .preset:hover{border-color:#83b8ed;background:#ffffff16;color:#d8eaff}
+body.dark-mode .table-wrap{border-color:#ffffff20;background:#0d1929a8;box-shadow:0 5px 16px #0003}body.dark-mode th,body.dark-mode td{border-bottom-color:#ffffff16}body.dark-mode th{color:#9eb2ca;background:#ffffff0b}body.dark-mode td:first-child{color:#cbd8e8}body.dark-mode .binary{color:#bfd0e5}body.dark-mode .network-cell{color:#8ce5dc}body.dark-mode .oct{background:#ffffff12;color:#d7e5f4}
+body.dark-mode .copy-status{color:#9ee3b6}body.dark-mode .formula{border-color:#ffffff20;background:#ffffff0b;color:#c2d0e1;box-shadow:inset 0 1px #ffffff0b}body.dark-mode .formula b{color:#ffdc9b}
+body.dark-mode .copy-button{border-color:#ffffff24;background:linear-gradient(180deg,#263953,#1b2c43);color:#b9d9ff;box-shadow:0 3px 9px #0003,inset 0 1px #ffffff12}body.dark-mode .copy-button:hover{background:#304867;box-shadow:0 5px 13px #0004,inset 0 1px #ffffff18}
+body.dark-mode .note{border-color:#ffffff18;border-left-color:#58b7ae;background:#12313a99;color:#bfd0e0}body.dark-mode .note strong{color:#8be3d7}body.dark-mode .footer{color:#8296b0}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.panel,.tabs,.hero-mark,.logo{background:rgba(255,255,255,.93)}}
+@media(max-width:720px){.wrap{padding:25px 15px 40px}.hero{grid-template-columns:1fr}.hero-mark{display:none}.panel{padding:19px 16px;border-radius:21px}.grid,.twocol,.explain{grid-template-columns:1fr}.tabs{max-width:100%;overflow:auto}.tab{white-space:nowrap;padding-inline:12px}.binary{font-size:.81rem}td,th{padding:11px 10px}}
+@media(max-width:420px){.topline{gap:7px;font-size:.67rem;letter-spacing:.08em}.theme-toggle{gap:5px;padding:7px 9px;font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topline"><span class="logo">&amp;</span> Netværksværkstedet<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Skift til mørk tilstand"><span id="themeIcon" aria-hidden="true">◐</span><span id="themeLabel">Mørk tilstand</span></button></div>
+  <header class="hero"><div><h1>Fra bits til netværk.</h1><p>Omregn IPv4-adresser mellem decimal og binær, og find netværksadressen med den samme AND-metode som i opgaverne.</p></div><div class="hero-mark">IPv4 · 32 bit · AND</div></header>
+  <nav class="tabs" aria-label="Vælg beregner">
+    <button class="tab active" data-tab="net" aria-selected="true">Netværksadresse</button>
+    <button class="tab" data-tab="convert" aria-selected="false">Decimal ↔ binær</button>
+  </nav>
+  <section id="net" class="panel">
+    <div class="section-title"><span class="step">1</span><h2>Indtast adresse og subnetmaske</h2></div>
+    <p class="lede">Vælg en af opgaverne eller skriv dine egne værdier. Subnetmasken kan skrives som decimal eller CIDR, fx <code>/24</code>.</p>
+    <div class="presets" aria-label="Eksempler fra opgaverne">
+      <button class="preset" data-ip="172.16.145.29" data-mask="255.255.0.0">Opgave a</button>
+      <button class="preset" data-ip="192.168.10.10" data-mask="255.255.255.0">Opgave b</button>
+      <button class="preset" data-ip="192.168.68.210" data-mask="255.255.255.128">Opgave c</button>
+      <button class="preset" data-ip="172.16.188.15" data-mask="255.255.240.0">Opgave d</button>
+      <button class="preset" data-ip="10.172.2.8" data-mask="255.224.0.0">Opgave e</button>
+      <button class="preset" data-ip="192.168.10.131" data-mask="255.255.255.192">PDF-eksempel</button>
+    </div>
+    <div class="grid">
+      <div class="field"><label for="hostIp">IP-adresse</label><input id="hostIp" value="192.168.10.131" inputmode="decimal" autocomplete="off" aria-describedby="ipHint"><div class="hint" id="ipHint">Fire oktetter mellem 0 og 255, fx 192.168.10.131</div></div>
+      <div class="field"><label for="subnet">Subnetmaske</label><input id="subnet" value="255.255.255.192" inputmode="decimal" autocomplete="off" aria-describedby="maskHint"><div class="hint" id="maskHint">Skriv fx 255.255.255.192 eller /26</div></div>
+    </div>
+    <div class="error" id="netError" role="status" aria-live="polite"></div>
+    <div class="twocol">
+      <div class="result-card"><div class="result-label">Netværksadresse · decimal</div><div class="result-value" id="networkDecimal">192.168.10.128</div></div>
+      <div class="result-card"><div class="result-label">Præfiks · antal netværksbits</div><div class="result-value" id="prefixResult">/26 <span class="right-label">26 bits</span></div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="section-title"><span class="step">2</span><h2>Se omregning og AND-beregning</h2></div>
+    <div class="table-wrap"><table><thead><tr><th>Beskrivelse</th><th>Decimal</th><th>Binær</th></tr></thead><tbody>
+      <tr><td>IP-adresse</td><td><span id="tableIp">192.168.10.131</span><button class="copy-button small" data-copy-target="tableIp" aria-label="Kopiér IP-adressen i decimal">Kopiér</button></td><td><span class="binary" id="binaryIp"></span><button class="copy-button small" data-copy-target="binaryIp" aria-label="Kopiér IP-adressen i binær">Kopiér</button></td></tr>
+      <tr><td>Subnetmaske</td><td><span id="tableMask">255.255.255.192</span><button class="copy-button small" data-copy-target="tableMask" aria-label="Kopiér subnetmasken i decimal">Kopiér</button></td><td><span class="binary" id="binaryMask"></span><button class="copy-button small" data-copy-target="binaryMask" aria-label="Kopiér subnetmasken i binær">Kopiér</button></td></tr>
+      <tr><td>Netværksadresse</td><td><span class="network-cell" id="tableNetwork">192.168.10.128</span><button class="copy-button small" data-copy-target="tableNetwork" aria-label="Kopiér netværksadressen i decimal">Kopiér</button></td><td><span class="binary network-cell" id="binaryNetwork"></span><button class="copy-button small" data-copy-target="binaryNetwork" aria-label="Kopiér netværksadressen i binær">Kopiér</button></td></tr>
+    </tbody></table></div>
+    <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
+    <div class="formula" id="andFormula"></div>
+    <div class="explain"><div class="note"><strong>Hvilke bits bruges?</strong><br>De bits i subnetmasken, der er <b>1</b>. De viser netværksdelen af adressen.</div><div class="note"><strong>Sådan virker AND</strong><br>Kun <b>1 AND 1</b> giver 1. Alle andre kombinationer giver 0.</div></div>
+  </section>
+  <section id="convert" class="panel hidden">
+    <div class="section-title"><span class="step">↔</span><h2>Omregn en IPv4-adresse</h2></div>
+    <p class="lede">Skriv adressen som fire decimale oktetter eller fire 8-bit binære grupper. Appen genkender formatet automatisk.</p>
+    <div class="single field"><label for="convertInput">IPv4-adresse</label><input id="convertInput" value="192.168.10.131" autocomplete="off" spellcheck="false" aria-describedby="convertHint"><div class="hint" id="convertHint">Decimal: 192.168.10.131 · binær: 11000000.10101000.00001010.10000011</div><div class="error" id="convertError" role="status" aria-live="polite"></div></div>
+    <div class="twocol"><div class="result-card"><div class="result-label">Decimal</div><div id="convertDecimal" class="result-value">192.168.10.131</div><button class="copy-button small" data-copy-target="convertDecimal" aria-label="Kopiér IPv4-adressen i decimal">Kopiér decimal</button></div><div class="result-card"><div class="result-label">Binær</div><div id="convertBinary" class="result-value binary"></div><button class="copy-button small" data-copy-target="convertBinary" aria-label="Kopiér IPv4-adressen i binær">Kopiér binær</button></div></div>
+    <div class="copy-status" id="copyConvertStatus" role="status" aria-live="polite"></div>
+    <div class="formula">Hver oktet er 8 bit. For eksempel er <b>192</b> lig med <b>11000000</b> i binær.</div>
+  </section>
+  <div class="footer">Beregningerne foregår direkte i din browser. Ingen data sendes videre.</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let darkMode=false;
+try{darkMode=localStorage.getItem('netvaerksvaerkstedet-theme')==='dark';}catch(e){}
+function setDarkMode(enabled){
+  darkMode=enabled;document.body.classList.toggle('dark-mode',enabled);
+  $('#themeToggle').setAttribute('aria-pressed',String(enabled));
+  $('#themeToggle').setAttribute('aria-label',enabled?'Skift til lys tilstand':'Skift til mørk tilstand');
+  $('#themeIcon').textContent=enabled?'☀':'◐';$('#themeLabel').textContent=enabled?'Lys tilstand':'Mørk tilstand';
+  document.querySelector('meta[name="theme-color"]').content=enabled?'#111b2b':'#edf3fa';
+  try{localStorage.setItem('netvaerksvaerkstedet-theme',enabled?'dark':'light');}catch(e){}
+}
+setDarkMode(darkMode);
+$('#themeToggle').addEventListener('click',()=>setDarkMode(!darkMode));
+function parseIPv4(value, binaryAllowed=true){
+  const parts=value.trim().split('.');
+  if(parts.length!==4) throw Error('Skriv præcis fire oktetter adskilt med punktummer.');
+  const isBinary=binaryAllowed&&parts.every(x=>/^[01]{8}$/.test(x));
+  if(isBinary) return {octets:parts.map(x=>parseInt(x,2)),binary:true};
+  if(!parts.every(x=>/^\d{1,3}$/.test(x))) throw Error('Brug decimal (fx 192.168.1.1) eller fire grupper med 8 binære bit.');
+  const octets=parts.map(Number);
+  if(octets.some(n=>n<0||n>255)) throw Error('Hver oktet skal være mellem 0 og 255.');
+  return {octets,binary:false};
+}
+const dec=a=>a.join('.');
+const bin=a=>a.map(n=>n.toString(2).padStart(8,'0')).join('.');
+function parseMask(value){
+  const v=value.trim();
+  if(/^\/(\d|[12]\d|3[0-2])$/.test(v)){
+    const prefix=Number(v.slice(1));
+    const bits='1'.repeat(prefix)+'0'.repeat(32-prefix);
+    const octets=[0,8,16,24].map(i=>parseInt(bits.slice(i,i+8)||'0',2));
+    return {octets,prefix};
+  }
+  const {octets}=parseIPv4(v,false);
+  const bits=octets.map(n=>n.toString(2).padStart(8,'0')).join('');
+  if(!/^1*0*$/.test(bits)) throw Error('Subnetmasken skal have sammenhængende 1-bits, fx 255.255.255.0.');
+  return {octets,prefix:(bits.match(/1/g)||[]).length};
+}
+function groups(a){return a.map(n=>`<span class="oct">${n.toString(2).padStart(8,'0')}</span>`).join('.')}
+function updateNetwork(){
+  try{
+    const ip=parseIPv4($('#hostIp').value,false).octets, mask=parseMask($('#subnet').value);
+    const net=ip.map((n,i)=>n&mask.octets[i]);
+    $('#netError').textContent='';$('#networkDecimal').textContent=dec(net);$('#prefixResult').innerHTML=`/${mask.prefix} <span class="right-label">${mask.prefix} bits</span>`;
+    $('#tableIp').textContent=dec(ip);$('#tableMask').textContent=dec(mask.octets);$('#tableNetwork').textContent=dec(net);
+    $('#binaryIp').innerHTML=groups(ip);$('#binaryMask').innerHTML=groups(mask.octets);$('#binaryNetwork').innerHTML=groups(net);
+    $('#andFormula').innerHTML=`<b>IP</b> &nbsp; ${groups(ip)}<br><b>Maske</b> ${groups(mask.octets)}<br><b>AND</b> &nbsp; ${groups(net)}`;
+  }catch(e){$('#netError').textContent=e.message;}
+}
+function updateConvert(){
+  try{
+    const {octets}=parseIPv4($('#convertInput').value,true);
+    $('#convertError').textContent='';$('#convertDecimal').textContent=dec(octets);$('#convertBinary').textContent=bin(octets);
+    $('#convertInput').setAttribute('aria-invalid','false');
+  }catch(e){$('#convertError').textContent=e.message;$('#convertInput').setAttribute('aria-invalid','true');}
+}
+async function copyText(text){
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return;}
+  const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();
+  const copied=document.execCommand('copy');area.remove();if(!copied)throw Error('Kopiering kunne ikke gennemføres.');
+}
+document.querySelectorAll('[data-copy-target]').forEach(button=>button.addEventListener('click',async()=>{
+  const target=button.dataset.copyTarget;
+  const inNetwork=['binaryIp','binaryMask','binaryNetwork','tableIp','tableMask','tableNetwork'].includes(target);
+  const status=$(inNetwork?'#copyStatus':'#copyConvertStatus');
+  if(inNetwork&&$('#netError').textContent){status.textContent='Ret først adresse eller subnetmaske.';return;}
+  if(!inNetwork&&$('#convertError').textContent){status.textContent='Indtast en gyldig IPv4-adresse først.';return;}
+  try{await copyText($( '#'+target).innerText.replace(/\s+/g,''));status.textContent='Resultatet er kopieret.';}catch(e){status.textContent=e.message;}
+}));
+$('#hostIp').addEventListener('input',updateNetwork);$('#subnet').addEventListener('input',updateNetwork);$('#convertInput').addEventListener('input',updateConvert);
+document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{$('#hostIp').value=b.dataset.ip;$('#subnet').value=b.dataset.mask;updateNetwork();}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>{let on=t===b;t.classList.toggle('active',on);t.setAttribute('aria-selected',on)});$('#net').classList.toggle('hidden',b.dataset.tab!=='net');$('#convert').classList.toggle('hidden',b.dataset.tab!=='convert');}));
+updateNetwork();updateConvert();
+</script>
+</body>
+</html>
