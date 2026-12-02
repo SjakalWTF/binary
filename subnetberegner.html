@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Subnetberegner · Netværksværkstedet</title>
+  <style>
+    :root{color-scheme:light;--ink:#17243a;--muted:#66748a;--line:#e4e9f1;--paper:#fff;--bg:#f4f6fa;--blue:#2856d8;--blue-dark:#1e43ad;--blue-soft:#edf2ff;--green:#167653;--red:#a53337;--shadow:0 12px 32px rgba(27,45,78,.07)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #2856d855;outline-offset:2px}
+    .shell{max-width:1180px;margin:0 auto;padding:36px 24px 56px}.topline{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;font-weight:650;letter-spacing:.02em}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--blue);color:#fff;font-size:17px;font-weight:800;box-shadow:0 6px 15px #2856d83b}.hero{margin:28px 0 24px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.hero h1{margin:5px 0 8px;font-size:clamp(30px,5vw,43px);line-height:1.1;letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);max-width:640px;font-size:16px}
+    .layout{display:grid;grid-template-columns:340px minmax(0,1fr);align-items:start;gap:20px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.form-card{padding:22px;position:sticky;top:18px}.card-title{font-size:16px;font-weight:750;margin:0 0 18px}.field{margin-bottom:16px}.field label{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px;font-weight:680;font-size:13px}.field label span{color:var(--muted);font-weight:500;font-size:12px}.field input{width:100%;height:44px;padding:0 12px;border:1px solid #d5dce7;border-radius:10px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2856d81c}.hint{margin:6px 0 0;font-size:12px;color:var(--muted)}.button{width:100%;height:46px;border:0;border-radius:11px;background:var(--blue);color:#fff;font-weight:730;box-shadow:0 6px 14px #2856d82c}.button:hover{background:var(--blue-dark)}.error{display:none;margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#fff0f0;color:var(--red);font-size:13px}.error.show{display:block}.note{margin:14px 0 0;padding:12px;border-radius:10px;background:#f6f8fc;color:var(--muted);font-size:12px}.examples{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 17px}.examples button{border:1px solid var(--line);border-radius:8px;background:#fff;color:#42516a;padding:6px 9px;font-size:11px;font-weight:690}.examples button:hover{border-color:#b9c9f8;background:#f6f8ff;color:var(--blue-dark)}
+    .results{min-width:0}.summary-head{padding:21px 23px 18px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.summary-head h2{margin:0;font-size:18px;letter-spacing:-.02em}.network-caption{margin-top:4px;color:var(--muted);font-size:13px}.pill{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;background:#eaf7f1;color:var(--green);font-size:12px;font-weight:730}.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#20a36f}.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stat{padding:15px 17px;border-right:1px solid var(--line)}.stat:last-child{border-right:0}.stat-label{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.stat-value{margin-top:5px;font-size:19px;font-weight:780;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.stat-sub{margin-top:2px;color:var(--muted);font-size:11px}.mask-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 18px 19px}.mask-box{padding:11px 12px;background:#f7f9fc;border-radius:11px;min-width:0}.mask-box span{display:block;color:var(--muted);font-size:11px;font-weight:680}.mask-box strong{display:block;margin-top:3px;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .lookup{margin-top:18px;padding:19px 21px}.lookup-top{display:flex;align-items:center;justify-content:space-between;gap:14px}.lookup h2,.table-title{font-size:16px;margin:0;font-weight:750}.lookup-controls{display:flex;align-items:center;gap:9px}.lookup-controls label{font-size:12px;color:var(--muted)}.lookup-controls input{height:36px;width:86px;padding:0 9px;border:1px solid #d5dce7;border-radius:9px;font-variant-numeric:tabular-nums}.small-button{height:36px;padding:0 13px;border:0;border-radius:9px;background:var(--blue-soft);color:var(--blue-dark);font-weight:700;font-size:12px}.answer-grid{margin-top:15px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}.answer{padding:12px 13px;border-right:1px solid var(--line);min-width:0}.answer:last-child{border-right:0}.answer span{display:block;color:var(--muted);font-size:11px;font-weight:670}.answer strong{display:block;margin-top:4px;font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .table-card{margin-top:18px;overflow:hidden}.table-header{padding:19px 21px;display:flex;align-items:center;justify-content:space-between;gap:12px}.table-header p{margin:3px 0 0;font-size:12px;color:var(--muted)}.pager{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.pager button{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:18px;line-height:1}.pager button:disabled{opacity:.4;cursor:not-allowed}.table-wrap{overflow:auto;border-top:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:640px;font-size:13px}thead{background:#f8f9fc;color:var(--muted);text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.045em}th,td{padding:11px 16px;border-bottom:1px solid #edf0f5;font-variant-numeric:tabular-nums}th:first-child,td:first-child{padding-left:21px}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fafbff}.index{color:var(--muted);width:84px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:nowrap}.empty{padding:24px;color:var(--muted);text-align:center}.footer{margin-top:19px;color:var(--muted);font-size:12px;text-align:center}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.form-card{position:static}.field{margin-bottom:12px}}
+    @media(max-width:620px){.shell{padding:22px 14px 36px}.hero{margin:22px 0 18px}.form-card{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.mask-row{grid-template-columns:1fr}.summary-head{padding:18px}.lookup{padding:16px}.lookup-top{align-items:flex-start;flex-direction:column}.lookup-controls{width:100%;flex-wrap:wrap}.answer-grid{grid-template-columns:repeat(2,1fr)}.answer:nth-child(2){border-right:0}.answer:nth-child(-n+2){border-bottom:1px solid var(--line)}.table-header{align-items:flex-start;flex-direction:column}.pager{align-self:flex-end}}
+  </style>
+  <style>
+    :root{color-scheme:light;--ink:#17263d;--muted:#60748e;--line:rgba(255,255,255,.82);--paper:rgba(255,255,255,.62);--bg:#edf3fa;--blue:#2878db;--blue-dark:#1558ae;--blue-soft:#e6effa;--green:#16774a;--red:#b63445;--shadow:0 18px 55px #405d7c1c}
+    body{min-height:100vh;position:relative;isolation:isolate;overflow-x:hidden;background:linear-gradient(145deg,#eaf2fb 0%,#f7f8fc 46%,#edf4f6 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body:before,body:after{content:"";position:fixed;z-index:-1;width:42vw;height:42vw;min-width:340px;min-height:340px;border-radius:50%;filter:blur(70px);opacity:.48;pointer-events:none}body:before{top:-16vw;left:-9vw;background:radial-gradient(circle,#9bd9ff 0%,#a6c8ff 35%,transparent 72%)}body:after{right:-12vw;bottom:-17vw;background:radial-gradient(circle,#b8eddc 0%,#c7dcff 38%,transparent 72%)}
+    .shell{position:relative;z-index:1;max-width:1120px;padding:38px 24px 64px;margin:auto}.topline{color:#386b9d;font-size:.74rem;letter-spacing:.13em}.mark{width:32px;height:32px;border:1px solid rgba(255,255,255,.85);border-radius:11px;background:rgba(255,255,255,.72);box-shadow:0 4px 14px #667d9a24;color:#2464a4;font-size:17px;backdrop-filter:blur(12px)}
+    .site-nav{display:flex;flex-wrap:wrap;gap:5px;width:max-content;max-width:100%;margin:17px 0 23px;padding:5px;border:1px solid rgba(255,255,255,.86);border-radius:15px;background:rgba(255,255,255,.48);box-shadow:0 6px 22px #62789913;backdrop-filter:blur(18px)}.site-link{color:#61748c;padding:9px 14px;border:1px solid transparent;border-radius:11px;text-decoration:none;font-size:.88rem;font-weight:650;transition:background .18s,color .18s,box-shadow .18s}.site-link:hover{color:#244e7a;background:#ffffff65}.site-link.active{color:#fff;background:linear-gradient(180deg,#408de5,#2472ce);border-color:#ffffff72;box-shadow:0 4px 12px #397dcc42,inset 0 1px #ffffff5e}
+    .hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;margin:0 0 26px}.hero h1{font-size:clamp(2rem,4vw,3.35rem);letter-spacing:-.055em;line-height:1.04;margin:7px 0 12px;font-weight:760;color:#142641}.hero p{color:#5d7087;max-width:700px;margin:0;font-size:1.02rem}.eyebrow{color:#2878a4;letter-spacing:.14em}.hero-mark{font:750 .82rem/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:#315b86;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.56);padding:13px 16px;border-radius:16px;box-shadow:0 7px 22px #48658912;backdrop-filter:blur(18px);white-space:nowrap}
+    .card{background:rgba(255,255,255,.57);border:1px solid rgba(255,255,255,.88);border-radius:25px;box-shadow:0 18px 55px #405d7c1c,0 2px 8px #4662810b,inset 0 1px #ffffffad;backdrop-filter:blur(26px) saturate(1.35);-webkit-backdrop-filter:blur(26px) saturate(1.35)}.form-card{padding:25px;position:static}.lookup,.table-card{padding:20px 22px;border-radius:18px}.field label{color:#344a65;font-size:.82rem;font-weight:700}.field input,.lookup-controls input{border:1px solid rgba(137,160,188,.32);border-radius:13px;background:rgba(255,255,255,.76);color:#152943;font:550 1rem ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:inset 0 1px 2px #526b8710,0 2px 6px #526b8708}.field input:focus,.lookup-controls input:focus{border-color:#6aa7eb;box-shadow:0 0 0 4px #4e97e927,0 3px 10px #50719a12}.button{background:linear-gradient(180deg,#408de5,#2472ce);border:1px solid #ffffff72;box-shadow:0 4px 12px #397dcc42,inset 0 1px #ffffff5e}.button:hover{background:linear-gradient(180deg,#347fd3,#1e66bb)}.examples button,.small-button,.pager button{border:1px solid rgba(255,255,255,.9);background:linear-gradient(180deg,#fff,#edf5ff);color:#2669ad;box-shadow:0 3px 9px #42658b18}.examples button:hover,.small-button:hover,.pager button:hover:not(:disabled){border-color:#b4d2f2;background:#fff}.note,.mask-box{border:1px solid rgba(255,255,255,.8);background:rgba(239,246,253,.61);color:#4a607b}.mask-box{box-shadow:inset 0 1px #fff8}.mask-box span,.stat-label,.answer span{color:#687d96}.stat-value,.answer strong{color:#1d3c62}.pill{background:#e8f5ee;color:#16774a}.table-wrap{border-color:rgba(255,255,255,.9);border-radius:16px;background:rgba(255,255,255,.42)}thead{color:#71839a;background:rgba(240,246,253,.68)}th,td{border-bottom-color:rgba(133,155,183,.17)}.footer{color:#71839a}
+    .theme-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.92);border-radius:999px;background:rgba(255,255,255,.6);color:#395a7f;font:650 .8rem -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;box-shadow:0 4px 14px #667d9a18;backdrop-filter:blur(16px)}.theme-toggle span:first-child{font-size:1rem}
+    body.dark-mode{color-scheme:dark;color:#e5edf8;background:linear-gradient(145deg,#101726 0%,#111b2b 48%,#101e27 100%)}body.dark-mode:before{opacity:.27;background:radial-gradient(circle,#284c79 0%,#263d6e 35%,transparent 72%)}body.dark-mode:after{opacity:.23;background:radial-gradient(circle,#1e625e 0%,#2a4674 38%,transparent 72%)}body.dark-mode .topline{color:#a6c8ed}body.dark-mode .mark{border-color:#ffffff20;background:#ffffff12;color:#b9d8fa;box-shadow:0 4px 14px #0003}body.dark-mode .theme-toggle{border-color:#ffffff24;background:#ffffff12;color:#d9e8fb}body.dark-mode .hero h1{color:#f0f5fc}body.dark-mode .hero p{color:#a8b8cd}body.dark-mode .card{background:rgba(19,31,49,.73);border-color:#ffffff20;box-shadow:0 18px 55px #0004,inset 0 1px #ffffff16}body.dark-mode .card-title,body.dark-mode .summary-head h2,body.dark-mode .lookup h2,body.dark-mode .table-title{color:#e9f1fb}body.dark-mode .field label{color:#c6d4e6}body.dark-mode .field input,body.dark-mode .lookup-controls input{border-color:#ffffff25;background:rgba(9,17,29,.72);color:#edf4fd;box-shadow:inset 0 1px 2px #0003}body.dark-mode .hint,body.dark-mode .network-caption,body.dark-mode .stat-label,body.dark-mode .stat-sub,body.dark-mode .mask-box span,body.dark-mode .answer span,body.dark-mode .footer{color:#a8b8cd}body.dark-mode .stat-value,body.dark-mode .answer strong,body.dark-mode .mask-box strong{color:#e4f0ff}body.dark-mode .mask-box,body.dark-mode .note{border-color:#ffffff18;background:#ffffff0b;color:#c2d0e1}body.dark-mode .examples button,body.dark-mode .small-button,body.dark-mode .pager button{border-color:#ffffff24;background:linear-gradient(180deg,#263953,#1b2c43);color:#b9d9ff;box-shadow:0 3px 9px #0003}body.dark-mode .pill{background:#12313a;color:#8be3d7}body.dark-mode thead{background:#ffffff0b;color:#a8b8cd}body.dark-mode th,body.dark-mode td{border-bottom-color:#ffffff16}body.dark-mode tbody tr:hover{background:#ffffff0a}body.dark-mode .site-nav{border-color:#ffffff1c;background:#ffffff0b;box-shadow:0 6px 22px #0002}body.dark-mode .site-link{color:#a8b8cd}body.dark-mode .site-link:hover{color:#e8f2ff;background:#ffffff12}body.dark-mode .site-link.active{color:#fff;background:linear-gradient(180deg,#438fe5,#2169be);border-color:#ffffff2e}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #438ee0;outline-offset:3px}@media(max-width:900px){.hero{grid-template-columns:1fr}}@media(max-width:720px){.shell{padding:25px 15px 40px}.hero-mark{display:none}.form-card{padding:19px 16px;border-radius:21px}.site-nav{width:100%;overflow:auto;flex-wrap:nowrap}.site-link{white-space:nowrap;padding-inline:11px}.table-card,.lookup{padding:17px 15px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+    .worksheet-intro{margin:0;padding:0 20px 14px;color:#62758d;font-size:.88rem}.work-actions{display:flex;align-items:center;gap:10px}.work-section-label{padding:11px 20px 8px;color:#536d89;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.work-bit-wrap{overflow:auto;padding:0 18px 15px}.work-bit-grid{display:grid;min-width:550px;gap:4px;align-items:stretch;font:12px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}.work-label{display:flex;align-items:center;color:#536d89;font:700 11px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-right:6px}.work-cell{text-align:center;padding:7px 2px;border-radius:5px;background:rgba(221,235,250,.62);color:#3e5878;font-variant-numeric:tabular-nums}.work-cell.subnet-bit{background:rgba(91,165,220,.25);color:#155d91}.work-cell.host-bit{background:rgba(255,255,255,.78)}.work-cell.network-bit{background:rgba(235,248,247,.7);color:#087d81;font-weight:800}.work-cell.boundary{border-left:3px solid #087d81}.worksheet-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0 18px 15px}.worksheet-stat{padding:10px 12px;border:1px solid rgba(255,255,255,.88);border-radius:12px;background:rgba(239,246,253,.61)}.worksheet-stat span{display:block;color:#687d96;font-size:.7rem;font-weight:750}.worksheet-stat strong{display:block;margin-top:3px;color:#1d3c62;font-size:.95rem;font-variant-numeric:tabular-nums}.worksheet-table{min-width:700px}.worksheet-table td:nth-child(2){font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#087d81}.worksheet-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 18px 17px;color:#71839a;font-size:.78rem}.worksheet-card .table-wrap{margin:0 16px}.worksheet-card .table-header{padding-bottom:14px}
+    body.dark-mode .worksheet-intro,body.dark-mode .worksheet-footer{color:#a8b8cd}body.dark-mode .work-label,body.dark-mode .work-section-label{color:#a8b8cd}body.dark-mode .work-cell{background:#ffffff0b;color:#bfd0e5}body.dark-mode .work-cell.subnet-bit{background:#438fe533;color:#acd3ff}body.dark-mode .work-cell.host-bit{background:#ffffff0b;color:#bfd0e5}body.dark-mode .work-cell.network-bit{background:#12313a99;color:#8be3d7}body.dark-mode .work-cell.boundary{border-left-color:#58b7ae}body.dark-mode .worksheet-stat{border-color:#ffffff20;background:#ffffff0b}body.dark-mode .worksheet-stat span{color:#a8b8cd}body.dark-mode .worksheet-stat strong{color:#e4f0ff}
+    .worksheet-table{min-width:0}.worksheet-table th.work-bit-header,.worksheet-table td.work-bit-value{min-width:28px;padding-inline:5px;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.worksheet-table th.borrowed-bit,.worksheet-table td.borrowed-bit{background:rgba(91,165,220,.2)}.worksheet-table th.boundary,.worksheet-table td.boundary{border-left:3px solid #087d81}.worksheet-table td.work-range{white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.worksheet-table td.work-index{font-weight:750;color:#364e6a;white-space:nowrap}body.dark-mode .worksheet-table th.borrowed-bit,body.dark-mode .worksheet-table td.borrowed-bit{background:#438fe533}body.dark-mode .worksheet-table th.boundary,body.dark-mode .worksheet-table td.boundary{border-left-color:#58b7ae}body.dark-mode .worksheet-table td.work-index{color:#cbd8e8}
+    @media(max-width:720px){.worksheet-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.work-bit-wrap{padding-inline:12px}.worksheet-intro,.worksheet-footer{padding-inline:14px}.work-actions{align-items:flex-end;flex-direction:column;gap:7px}}
+  </style>
+<style>
+:root{color-scheme:light;--ink:#17263d;--muted:#60748e;--line:rgba(255,255,255,.82);--blue:#2878db;--blue-deep:#1558ae;--glass:rgba(255,255,255,.62);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{min-height:100vh;position:relative;isolation:isolate;overflow-x:hidden;margin:0;color:var(--ink);background:linear-gradient(145deg,#eaf2fb 0%,#f7f8fc 46%,#edf4f6 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body:before,body:after{content:"";position:fixed;z-index:-1;width:42vw;height:42vw;min-width:340px;min-height:340px;border-radius:50%;filter:blur(70px);opacity:.42;pointer-events:none}body:before{top:-16vw;left:-9vw;background:radial-gradient(circle,#9bd9ff 0%,#a6c8ff 35%,transparent 72%)}body:after{right:-12vw;bottom:-17vw;background:radial-gradient(circle,#b8eddc 0%,#c7dcff 38%,transparent 72%)}
+.wrap,.shell,main{position:relative;z-index:1;max-width:1120px;padding:32px 24px 58px;margin:0 auto}.topline{display:flex;align-items:center;gap:10px;margin:0;color:#386b9d;font-size:.74rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.brand-home{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.logo,.mark{width:32px;height:32px;flex:none;border:1px solid rgba(255,255,255,.85);border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.72);box-shadow:0 4px 14px #667d9a24;color:#2464a4;font-size:17px;font-weight:800;backdrop-filter:blur(12px)}
+.theme-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.92);border-radius:999px;background:rgba(255,255,255,.6);color:#395a7f;font:650 .8rem -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;box-shadow:0 4px 14px #667d9a18;backdrop-filter:blur(16px)}.theme-toggle span:first-child{font-size:1rem}
+.site-nav{display:flex;flex-wrap:wrap;gap:5px;width:max-content;max-width:100%;margin:16px 0 23px;padding:5px;border:1px solid rgba(255,255,255,.86);border-radius:15px;background:rgba(255,255,255,.48);box-shadow:0 6px 22px #62789913;backdrop-filter:blur(18px)}.site-link{color:#61748c;padding:9px 14px;border:1px solid transparent;border-radius:11px;text-decoration:none;font-size:.88rem;font-weight:650;transition:background .18s ease,color .18s ease,box-shadow .18s ease}.site-link:hover{color:#244e7a;background:#ffffff65}.site-link.active{color:#fff;background:linear-gradient(180deg,#408de5,#2472ce);border-color:#ffffff72;box-shadow:0 4px 12px #397dcc42,inset 0 1px #ffffff5e}
+.hero{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:end;margin:0 0 25px}.hero h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.04;letter-spacing:-.055em;margin:7px 0 12px;font-weight:760;color:#142641}.hero p{color:#5d7087;max-width:720px;margin:0;font-size:1rem}.eyebrow{color:#2878a4;font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero-mark{font:750 .82rem/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:#315b86;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.56);padding:13px 16px;border-radius:16px;box-shadow:0 7px 22px #48658912;backdrop-filter:blur(18px);white-space:nowrap}
+.panel,.card{background:rgba(255,255,255,.59);border:1px solid rgba(255,255,255,.88);border-radius:22px;box-shadow:0 15px 44px #405d7c18,0 2px 8px #4662810b,inset 0 1px #ffffffad;backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25)}.panel{padding:24px}.card{padding:20px}.panel h2,.card h2,.panel h3,.card h3{color:#1b2f4b}.field label{color:#344a65;font-size:.84rem;font-weight:700}.field input,.field select,.lookup-controls input{border:1px solid rgba(137,160,188,.32);border-radius:12px;background:rgba(255,255,255,.78);color:#152943;font:550 1rem ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:inset 0 1px 2px #526b8710,0 2px 6px #526b8708}.field input:focus,.field select:focus,.lookup-controls input:focus{border-color:#6aa7eb;box-shadow:0 0 0 4px #4e97e927,0 3px 10px #50719a12}.hint,.lede,.network-caption{color:#687d96}.button,.copy-button{background:linear-gradient(180deg,#408de5,#2472ce);border:1px solid #ffffff72;color:#fff;border-radius:11px;box-shadow:0 4px 12px #397dcc42,inset 0 1px #ffffff5e}.button:hover,.copy-button:hover{background:linear-gradient(180deg,#347fd3,#1e66bb)}.small-button,.chip,.examples button,.pager button{border:1px solid rgba(255,255,255,.9);background:linear-gradient(180deg,#fff,#edf5ff);color:#2669ad;box-shadow:0 3px 9px #42658b18;border-radius:9px}.note,.formula{border:1px solid rgba(255,255,255,.8);background:rgba(239,246,253,.61);color:#4a607b;border-radius:14px}.result-card,.metric,.mask-box,.worksheet-stat{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(245,249,255,.58));border:1px solid rgba(255,255,255,.92);border-radius:15px;box-shadow:0 6px 18px #496b900c,inset 0 1px #fff}.result-value,.metric strong,.stat-value,.answer strong{color:#1d3c62}table{color:#354e6b}th{color:#71839a;background:rgba(240,246,253,.74)}th,td{border-bottom-color:rgba(133,155,183,.17)}.table-wrap,.tablebox{border:1px solid rgba(255,255,255,.9);border-radius:15px;background:rgba(255,255,255,.42)}.footer,.foot,.worksheet-footer{color:#71839a}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #438ee0;outline-offset:3px}
+body.dark-mode{color-scheme:dark;color:#e5edf8;background:linear-gradient(145deg,#101726 0%,#111b2b 48%,#101e27 100%)}body.dark-mode:before{opacity:.27;background:radial-gradient(circle,#284c79 0%,#263d6e 35%,transparent 72%)}body.dark-mode:after{opacity:.23;background:radial-gradient(circle,#1e625e 0%,#2a4674 38%,transparent 72%)}body.dark-mode .topline{color:#a6c8ed}body.dark-mode .logo,body.dark-mode .mark{border-color:#ffffff20;background:#ffffff12;color:#b9d8fa}body.dark-mode .theme-toggle{border-color:#ffffff24;background:#ffffff12;color:#d9e8fb}body.dark-mode .hero h1{color:#f0f5fc}body.dark-mode .hero p,body.dark-mode .lede,body.dark-mode .hint,body.dark-mode .footer,body.dark-mode .foot{color:#a8b8cd}body.dark-mode .panel,body.dark-mode .card{background:rgba(19,31,49,.78);border-color:#ffffff20;box-shadow:0 18px 45px #0004,inset 0 1px #ffffff16}body.dark-mode .panel h2,body.dark-mode .card h2,body.dark-mode .card h3{color:#e9f1fb}body.dark-mode .field label{color:#c6d4e6}body.dark-mode .field input,body.dark-mode .field select,body.dark-mode .lookup-controls input{border-color:#ffffff25;background:rgba(9,17,29,.72);color:#edf4fd;box-shadow:inset 0 1px 2px #0003}body.dark-mode .result-card,body.dark-mode .metric,body.dark-mode .mask-box,body.dark-mode .worksheet-stat{background:linear-gradient(145deg,rgba(35,51,73,.8),rgba(22,35,55,.72));border-color:#ffffff20;box-shadow:0 7px 22px #0003,inset 0 1px #ffffff12}body.dark-mode .result-value,body.dark-mode .metric strong,body.dark-mode .stat-value,body.dark-mode .answer strong,body.dark-mode .worksheet-stat strong{color:#e4f0ff}body.dark-mode .mask-box span,body.dark-mode .stat-label,body.dark-mode .stat-sub,body.dark-mode .answer span,body.dark-mode .worksheet-stat span{color:#a8b8cd}body.dark-mode .note,body.dark-mode .formula{border-color:#ffffff20;background:#ffffff0b;color:#c2d0e1}body.dark-mode .table-wrap,body.dark-mode .tablebox{border-color:#ffffff20;background:#0d1929a8}body.dark-mode th,body.dark-mode td{border-bottom-color:#ffffff16;color:#cbd8e8}body.dark-mode th{background:#ffffff0b;color:#9eb2ca}body.dark-mode .small-button,body.dark-mode .chip,body.dark-mode .examples button,body.dark-mode .pager button{border-color:#ffffff24;background:linear-gradient(180deg,#263953,#1b2c43);color:#b9d9ff;box-shadow:0 3px 9px #0003}body.dark-mode .site-nav{border-color:#ffffff1c;background:#ffffff0b;box-shadow:0 6px 22px #0002}body.dark-mode .site-link{color:#a8b8cd}body.dark-mode .site-link:hover{color:#e8f2ff;background:#ffffff12}body.dark-mode .site-link.active{color:#fff;background:linear-gradient(180deg,#438fe5,#2169be);border-color:#ffffff2e}
++@media(max-width:900px){.hero{grid-template-columns:1fr}}@media(max-width:720px){.wrap,.shell,main{padding:24px 15px 40px}.hero-mark{display:none}.panel{padding:19px 16px;border-radius:20px}.site-nav{width:100%;overflow:auto;flex-wrap:nowrap}.site-link{white-space:nowrap;padding-inline:11px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body data-page="subnetberegner">
+  <main class="shell">
+    <div class="topline"><a class="brand-home" href="index.html"><span class="logo">&amp;</span><span>Netværksværkstedet</span></a><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Skift til mørk tilstand"><span id="themeIcon" aria-hidden="true">◐</span><span id="themeLabel">Mørk tilstand</span></button></div>
+    <nav class="site-nav" aria-label="Navigation mellem værktøjer"><a class="site-link" data-page="home" href="index.html">Hjem</a><a class="site-link" data-page="subnetberegner" href="subnetberegner.html">Subnetberegner</a><a class="site-link" data-page="subnetting" href="subnetting-app.html">Subnetting visuelt</a><a class="site-link" data-page="netvaerksadresse" href="netvaerksadresse.html">Netværksadresse</a></nav>
+    <header class="hero"><div><div class="eyebrow">IPv4 · subnetting</div><h1>Subnetberegner</h1><p>Indtast netværksadressen og enten antal ønskede subnet eller hosts pr. subnet. Den anden værdi beregnes automatisk.</p></div><div class="hero-mark">IPv4 · SUBNETTING</div></header>
+    <div class="layout">
+      <section class="card form-card" aria-labelledby="input-heading">
+        <h2 class="card-title" id="input-heading">Indtast opgaven</h2>
+        <form id="calc-form" novalidate>
+          <div class="examples" aria-label="Eksempler fra opgaverne"><button type="button" data-example="1">Eksempel 1</button><button type="button" data-example="2">Eksempel 2</button><button type="button" data-example="3">Problem 3</button></div>
+          <div class="field"><label for="network">Netværksadresse</label><input id="network" name="network" value="192.10.10.0" inputmode="decimal" autocomplete="off" aria-describedby="network-hint"><p class="hint" id="network-hint">Skriv en IPv4-adresse, fx 192.10.10.0</p></div>
+          <div class="field"><label for="subnets">Number of needed subnets <span>udfyld enten dette eller antal hosts</span></label><input id="subnets" name="subnets" type="number" min="1" value="14" placeholder="Lad stå tomt for at vælge hosts"></div>
+          <div class="field"><label for="hosts">Number of needed hosts <span>pr. subnet</span></label><input id="hosts" name="hosts" type="number" min="1" placeholder="Lad stå tomt for at vælge subnet"></div>
+          <button class="button" type="submit">Beregn subnet</button>
+          <div class="error" id="error" role="alert"></div>
+          <p class="note">Beregningen bruger klassisk klassebaseret subnetting. Subnet 0 og det sidste subnet tælles med, som i opgaveeksemplerne.</p>
+        </form>
+      </section>
+      <section class="results" id="results">
+        <section class="card" aria-labelledby="result-heading">
+          <div class="summary-head"><div><h2 id="result-heading">Resultat</h2><div class="network-caption" id="network-caption"></div></div><div class="pill" id="status-pill">Krav opfyldt</div></div>
+          <div class="stats">
+            <div class="stat"><div class="stat-label">Adresseklasse</div><div class="stat-value" id="class-value">C</div><div class="stat-sub" id="prefix-value">/24 standard</div></div>
+            <div class="stat"><div class="stat-label">Udlånte bits</div><div class="stat-value" id="borrowed-value">4</div><div class="stat-sub">fra værtsdelen</div></div>
+            <div class="stat"><div class="stat-label">Subnet i alt</div><div class="stat-value" id="total-subnets">16</div><div class="stat-sub" id="subnet-capacity"></div></div>
+            <div class="stat"><div class="stat-label">Hostadresser i alt</div><div class="stat-value" id="total-hosts">16</div><div class="stat-sub"><span id="usable-hosts">14</span> brugbare værter</div></div>
+          </div>
+          <div class="mask-row"><div class="mask-box"><span>Standardmaske</span><strong id="default-mask">255.255.255.0</strong></div><div class="mask-box"><span>Subnetmaske</span><strong id="custom-mask">255.255.255.240</strong></div><div class="mask-box"><span>CIDR</span><strong id="cidr">/28</strong></div></div>
+        </section>
+        <section class="card lookup" aria-labelledby="worksheet-heading">
+          <div class="lookup-top"><h2 id="worksheet-heading">Opgavens svar</h2><span class="network-caption">Problem 3</span></div>
+          <div class="answer-grid worksheet-grid">
+            <div class="answer"><span>2. subnet range</span><strong id="second-range">—</strong></div>
+            <div class="answer"><span>Subnetnummer for 2. subnet</span><strong id="second-network">—</strong></div>
+            <div class="answer"><span>Broadcastadresse for 1. subnet</span><strong id="first-broadcast">—</strong></div>
+            <div class="answer"><span>Tildelbare adresser for 1. subnet</span><strong id="first-usable">—</strong></div>
+          </div>
+        </section>
+        <section class="card lookup" aria-labelledby="lookup-heading">
+          <div class="lookup-top"><h2 id="lookup-heading">Opslag på valgfrit subnet</h2><div class="lookup-controls"><label for="lookup-index">Find subnet nr.</label><input id="lookup-index" type="number" min="1" value="2"><button class="small-button" id="lookup-button" type="button">Vis svar</button></div></div>
+          <div class="answer-grid"><div class="answer"><span>Subnetnummer (netværksadresse)</span><strong id="answer-network">—</strong></div><div class="answer"><span>Hele subnetområdet</span><strong id="answer-range">—</strong></div><div class="answer"><span>Broadcastadresse</span><strong id="answer-broadcast">—</strong></div><div class="answer"><span>Brugbare adresser</span><strong id="answer-usable">—</strong></div></div>
+        </section>
+        <section class="card table-card worksheet-card" aria-labelledby="work-heading">
+          <div class="table-header"><div><h2 class="table-title" id="work-heading">Subnetarbejdsark</h2><p id="work-caption"></p></div><div class="work-actions"><button class="small-button" id="copy-work" type="button">Kopiér til Excel</button><div class="pager"><button id="prev-page" type="button" aria-label="Forrige side">‹</button><span id="page-status"></span><button id="next-page" type="button" aria-label="Næste side">›</button></div></div></div>
+          <p class="worksheet-intro" id="work-intro"></p>
+          <div class="work-section-label">Bitoversigt</div><div class="work-bit-wrap"><div id="work-bit-grid" class="work-bit-grid"></div></div>
+          <div class="worksheet-stats" id="work-stats"></div>
+          <div class="work-section-label">Subnet og adresseområder</div><div class="table-wrap"><table class="worksheet-table"><thead id="work-table-head"></thead><tbody id="work-rows"></tbody></table></div>
+          <div class="worksheet-footer"><span id="copy-status" role="status" aria-live="polite"></span><span>Excel-knappen kopierer bitoversigt, nøgletal og den viste subnet-side i kolonner. Netværksadresse er første adresse; broadcast er den sidste.</span></div>
+        </section>
+      </section>
+    </div>
+    <footer class="footer">Subnet 1 svarer til subnet 0 i binær nummerering. Netværks- og broadcastadressen kan ikke tildeles værter.</footer>
+  </main>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const pageSize = 50;
+      let state = null;
+      let page = 0;
+
+      function parseIPv4(value) {
+        const parts = value.trim().split(".");
+        if (parts.length !== 4 || parts.some(p => !/^\d{1,3}$/.test(p))) return null;
+        const octets = parts.map(Number);
+        if (octets.some(n => n < 0 || n > 255)) return null;
+        return {octets, value: octets.reduce((a, n) => a * 256 + n, 0)};
+      }
+      function ipString(value) {
+        const octets = [];
+        for (let i = 3; i >= 0; i--) octets.push(Math.floor(value / (256 ** i)) % 256);
+        return octets.join(".");
+      }
+      function maskString(prefix) {
+        const mask = 2 ** 32 - 2 ** (32 - prefix);
+        return ipString(mask);
+      }
+      function classInfo(first) {
+        if (first >= 1 && first <= 126) return {letter:"A", prefix:8};
+        if (first >= 128 && first <= 191) return {letter:"B", prefix:16};
+        if (first >= 192 && first <= 223) return {letter:"C", prefix:24};
+        return null;
+      }
+      function bitsForCount(count) { return Math.ceil(Math.log2(count)); }
+      function calculate() {
+        const parsed = parseIPv4($("network").value);
+        const subnetInput = $("subnets").value.trim();
+        const hostInput = $("hosts").value.trim();
+        const wantedSubnets = subnetInput === "" ? null : Number(subnetInput);
+        const wantedHosts = hostInput === "" ? null : Number(hostInput);
+        const err = $("error");
+        err.classList.remove("show");
+        if (!parsed) return fail("Skriv en gyldig IPv4-adresse med fire tal fra 0 til 255.");
+        if ((wantedSubnets === null) === (wantedHosts === null)) return fail("Udfyld enten ønsket antal subnet eller ønsket antal hosts pr. subnet. Lad det andet felt stå tomt.");
+        if (wantedSubnets !== null && (!Number.isSafeInteger(wantedSubnets) || wantedSubnets < 1)) return fail("Antal subnet skal være et positivt heltal.");
+        if (wantedHosts !== null && (!Number.isSafeInteger(wantedHosts) || wantedHosts < 1)) return fail("Antal hosts skal være et positivt heltal.");
+        const info = classInfo(parsed.octets[0]);
+        if (!info) return fail("Klassebaseret subnetting understøtter her klasse A, B og C (unicast-adresser).");
+        const hostBitsDefault = 32 - info.prefix;
+        const networkBlock = 2 ** hostBitsDefault;
+        const networkBase = Math.floor(parsed.value / networkBlock) * networkBlock;
+        let borrowed;
+        if (wantedSubnets !== null) {
+          borrowed = bitsForCount(wantedSubnets);
+        } else {
+          const requiredHostBits = Math.max(2, bitsForCount(wantedHosts + 2));
+          if (requiredHostBits > hostBitsDefault) return fail(`Klasse ${info.letter} kan ikke give ${wantedHosts.toLocaleString("da-DK")} brugbare hosts i hvert subnet.`);
+          borrowed = hostBitsDefault - requiredHostBits;
+        }
+        const hostBits = hostBitsDefault - borrowed;
+        if (hostBits < 2) return fail(`Klasse ${info.letter} kan ikke opdeles i ${wantedSubnets.toLocaleString("da-DK")} subnet med brugbare værtsadresser.`);
+        const totalSubnets = 2 ** borrowed;
+        if (wantedHosts !== null && 2 ** hostBits - 2 < wantedHosts) return fail(`Kravet på ${wantedHosts.toLocaleString("da-DK")} hosts kan ikke rummes i subnettet.`);
+        const blockSize = 2 ** hostBits;
+        const prefix = info.prefix + borrowed;
+        const currentLookupIndex = Number($("lookup-index").value);
+        const requestedIndex = Number.isSafeInteger(currentLookupIndex) && currentLookupIndex >= 1 && currentLookupIndex <= totalSubnets
+          ? currentLookupIndex
+          : Math.min(2, totalSubnets);
+        state = {info, networkBase, wantedSubnets, wantedHosts, hostBitsDefault, borrowed, hostBits, blockSize, prefix, totalSubnets, totalHosts:blockSize, usableHosts:blockSize - 2};
+        $("results").hidden = false;
+        page = 0;
+        renderSummary();
+        $("lookup-index").max = totalSubnets;
+        $("lookup-index").value = requestedIndex;
+        lookup();
+        return true;
+      }
+      function fail(message) {
+        state = null;
+        $("results").hidden = true;
+        $("error").textContent = message;
+        $("error").classList.add("show");
+        return false;
+      }
+      function renderSummary() {
+        const s = state;
+        $("class-value").textContent = s.info.letter;
+        $("prefix-value").textContent = `/${s.info.prefix} standard`;
+        $("borrowed-value").textContent = s.borrowed;
+        $("total-subnets").textContent = s.totalSubnets.toLocaleString("da-DK");
+        $("subnet-capacity").textContent = s.wantedSubnets === null ? `${s.totalSubnets.toLocaleString("da-DK")} mulige ud fra hostkravet` : `${s.wantedSubnets.toLocaleString("da-DK")} ønsket`;
+        $("total-hosts").textContent = s.totalHosts.toLocaleString("da-DK");
+        $("usable-hosts").textContent = s.usableHosts.toLocaleString("da-DK");
+        $("default-mask").textContent = maskString(s.info.prefix);
+        $("custom-mask").textContent = maskString(s.prefix);
+        $("cidr").textContent = `/${s.prefix}`;
+        $("network-caption").textContent = `Klasse ${s.info.letter} · netværks-ID ${ipString(s.networkBase)}`;
+        $("work-intro").textContent = s.wantedSubnets === null
+          ? `Hostkravet ${s.wantedHosts.toLocaleString("da-DK")} bestemmer ${s.hostBits} hostbits. De resterende ${s.borrowed} bits lånes til subnet, hvilket giver ${s.totalSubnets.toLocaleString("da-DK")} mulige subnet.`
+          : `Subnetkravet ${s.wantedSubnets.toLocaleString("da-DK")} kræver ${s.borrowed} udlånte bits. De resterende ${s.hostBits} bits giver ${s.usableHosts.toLocaleString("da-DK")} brugbare hosts pr. subnet.`;
+        $("work-caption").textContent = `${s.totalSubnets.toLocaleString("da-DK")} subnet i alt · subnet 0 og sidste subnet er medregnet`;
+        renderWorkBitGrid();
+        renderWorkStats();
+        renderWorksheetAnswers();
+      }
+      function subnetAt(index) {
+        const s = state;
+        const start = s.networkBase + (index - 1) * s.blockSize;
+        const end = start + s.blockSize - 1;
+        return {start, end, first:start + 1, last:end - 1};
+      }
+      function renderWorksheetAnswers() {
+        if (state.totalSubnets < 2) {
+          $("second-range").textContent = "Ikke muligt med kun ét subnet";
+          $("second-network").textContent = "Ikke muligt med kun ét subnet";
+        } else {
+          const second = subnetAt(2);
+          $("second-range").textContent = `${ipString(second.start)} – ${ipString(second.end)}`;
+          $("second-network").textContent = ipString(second.start);
+        }
+        const first = subnetAt(1);
+        $("first-broadcast").textContent = ipString(first.end);
+        $("first-usable").textContent = `${ipString(first.first)} – ${ipString(first.last)}`;
+      }
+      function renderWorkBitGrid() {
+        const s = state;
+        const count = s.hostBitsDefault;
+        const grid = $("work-bit-grid");
+        grid.style.gridTemplateColumns = `150px repeat(${count}, minmax(28px, 1fr))`;
+        const rows = [
+          ["Antal hostadresser", Array.from({length:count}, (_,i) => 2 ** (count - i)), "host"],
+          ["Antal subnet", Array.from({length:count}, (_,i) => 2 ** (i + 1)), "subnet"],
+          ["Binær bitværdi", Array.from({length:count}, (_,i) => 2 ** (count - i - 1)), "value"],
+          [`Netværksadresse · ${ipString(s.networkBase)}`, Array.from({length:count}, () => 0), "network"]
+        ];
+        grid.innerHTML = rows.map(([label, values, type]) => `<div class="work-label">${label}</div>${values.map((value,i) => {
+          const side = i < s.borrowed ? "subnet-bit" : "host-bit";
+          const boundary = i === s.borrowed && s.borrowed > 0 ? " boundary" : "";
+          const cls = type === "value" ? "" : type === "network" ? " network-bit" : ` ${side}`;
+          return `<div class="work-cell${cls}${boundary}">${value}</div>`;
+        }).join("")}`).join("");
+      }
+      function renderWorkStats() {
+        const s = state;
+        const stats = [
+          ["Standardmaske", maskString(s.info.prefix)],
+          ["Custom subnetmaske", maskString(s.prefix)],
+          ["Subnetbits / hostbits", `${s.borrowed} / ${s.hostBits}`],
+          ["Værtsadresser pr. subnet", `${s.totalHosts} i alt · ${s.usableHosts} brugbare`],
+          ["Totale subnet", s.totalSubnets.toLocaleString("da-DK")],
+          ["Brugbare subnet efter −2-reglen", Math.max(0, s.totalSubnets - 2).toLocaleString("da-DK")]
+        ];
+        $("work-stats").innerHTML = stats.map(([label,value]) => `<div class="worksheet-stat"><span>${label}</span><strong>${value}</strong></div>`).join("");
+      }
+      function lookup() {
+        if (!state) return;
+        const input = $("lookup-index");
+        const index = Number(input.value);
+        if (!Number.isSafeInteger(index) || index < 1 || index > state.totalSubnets) {
+          $("error").textContent = `Subnetnummer skal være mellem 1 og ${state.totalSubnets.toLocaleString("da-DK")}.`;
+          $("error").classList.add("show");
+          return;
+        }
+        $("error").classList.remove("show");
+        const r = subnetAt(index);
+        $("answer-network").textContent = ipString(r.start);
+        $("answer-range").textContent = `${ipString(r.start)} – ${ipString(r.end)}`;
+        $("answer-broadcast").textContent = ipString(r.end);
+        $("answer-usable").textContent = `${ipString(r.first)} – ${ipString(r.last)}`;
+        page = Math.floor((index - 1) / pageSize);
+        renderTable();
+      }
+      function renderTable() {
+        if (!state) return;
+        const firstIndex = page * pageSize + 1;
+        const lastIndex = Math.min(firstIndex + pageSize - 1, state.totalSubnets);
+        $("page-status").textContent = `${firstIndex}–${lastIndex} af ${state.totalSubnets.toLocaleString("da-DK")}`;
+        $("prev-page").disabled = page === 0;
+        $("next-page").disabled = lastIndex >= state.totalSubnets;
+        renderWorkRows(firstIndex, lastIndex);
+      }
+      function renderWorkRows(firstIndex, lastIndex) {
+        const s = state;
+        const bitWeights = Array.from({length:s.hostBitsDefault}, (_,i) => 2 ** (s.hostBitsDefault - i - 1));
+        $("work-table-head").innerHTML = `<tr><th>Subnet</th>${bitWeights.map((weight,i) => `<th class="work-bit-header${i < s.borrowed ? " borrowed-bit" : ""}${i === s.borrowed && s.borrowed > 0 ? " boundary" : ""}">${weight}</th>`).join("")}<th>Subnet range</th></tr>`;
+        $("work-rows").parentElement.style.minWidth = `${Math.max(700, 190 + bitWeights.length * 30 + 250)}px`;
+        const rows = new Array(lastIndex - firstIndex + 1);
+        for (let index = firstIndex; index <= lastIndex; index++) {
+          const range = subnetAt(index);
+          const subnetBits = (index - 1).toString(2).padStart(s.borrowed, "0").padEnd(s.hostBitsDefault, "0");
+          const cells = subnetBits.split("").map((bit,i) => `<td class="work-bit-value${i < s.borrowed ? " borrowed-bit" : ""}${i === s.borrowed && s.borrowed > 0 ? " boundary" : ""}">${bit}</td>`).join("");
+          rows[index - firstIndex] = `<tr><td class="work-index">(${index.toLocaleString("da-DK")})</td>${cells}<td class="work-range">${ipString(range.start)} – ${ipString(range.end)}</td></tr>`;
+        }
+        $("work-rows").innerHTML = rows.join("");
+      }
+      async function copyWorksheet() {
+        const s = state;
+        if (!s) return;
+        const firstIndex = page * pageSize + 1;
+        const lastIndex = Math.min(firstIndex + pageSize - 1, s.totalSubnets);
+        const bitWeights = Array.from({length:s.hostBitsDefault}, (_,i) => 2 ** (s.hostBitsDefault - i - 1));
+        const bitRow = (label, values) => [label, ...values.slice(0,s.borrowed), "|", ...values.slice(s.borrowed)];
+        const rows = [
+          ["Subnetarbejdsark", ""],
+          ["Netværksadresse", ipString(s.networkBase)],
+          ["Adresseklasse", s.info.letter],
+          ["Standardmaske", maskString(s.info.prefix)],
+          ["Subnetmaske", maskString(s.prefix)],
+          ["CIDR", `/${s.prefix}`],
+          ["Udlånte subnetbits", s.borrowed],
+          ["Hostbits", s.hostBits],
+          ["Totale subnet", s.totalSubnets],
+          ["Hostadresser pr. subnet i alt", s.totalHosts],
+          ["Brugbare hosts pr. subnet", s.usableHosts],
+          [],
+          bitRow("Antal hostadresser", bitWeights.map((_,i) => 2 ** (s.hostBitsDefault - i))),
+          bitRow("Antal subnet", bitWeights.map((_,i) => 2 ** (i + 1))),
+          bitRow("Binær bitværdi", bitWeights),
+          bitRow(`Netværksadresse ${ipString(s.networkBase)}`, bitWeights.map(() => 0)),
+          [],
+          ["Subnet", ...bitRow("", bitWeights).slice(1), "Subnet range"]
+        ];
+        for (let index = firstIndex; index <= lastIndex; index++) {
+          const range = subnetAt(index);
+          const bits = (index - 1).toString(2).padStart(s.borrowed, "0").padEnd(s.hostBitsDefault, "0").split("");
+          rows.push([`(${index})`, ...bits.slice(0,s.borrowed), "|", ...bits.slice(s.borrowed), `${ipString(range.start)} – ${ipString(range.end)}`]);
+        }
+        const text = rows.map(row => row.join("\t")).join("\n");
+        try {
+          if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
+          else {
+            const area = document.createElement("textarea");
+            area.value = text;
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.append(area);
+            area.select();
+            const copied = document.execCommand("copy");
+            area.remove();
+            if (!copied) throw new Error("Kopiering kunne ikke gennemføres i denne browser.");
+          }
+          $("copy-status").textContent = `Subnet ${firstIndex}–${lastIndex} er kopieret. Indsæt direkte i Excel.`;
+        } catch (error) {
+          $("copy-status").textContent = error.message || "Kunne ikke kopiere arbejdsarket.";
+        }
+      }
+      $("calc-form").addEventListener("submit", event => { event.preventDefault(); if (calculate()) window.scrollTo({top:0, behavior:"smooth"}); });
+      $("lookup-button").addEventListener("click", lookup);
+      $("copy-work").addEventListener("click", copyWorksheet);
+      $("lookup-index").addEventListener("keydown", event => { if (event.key === "Enter") lookup(); });
+      $("prev-page").addEventListener("click", () => { if (page > 0) { page--; renderTable(); } });
+      $("next-page").addEventListener("click", () => { if (state && (page + 1) * pageSize < state.totalSubnets) { page++; renderTable(); } });
+      const examples = {
+        1:{network:"192.10.10.0",subnets:14,hosts:"",index:4},
+        2:{network:"165.100.0.0",subnets:1000,hosts:"",index:15},
+        3:{network:"195.223.50.0",subnets:2,hosts:"",index:2}
+      };
+      document.querySelectorAll("[data-example]").forEach(button => button.addEventListener("click", () => {
+        const example = examples[button.dataset.example];
+        $("network").value = example.network;
+        $("subnets").value = example.subnets;
+        $("hosts").value = example.hosts;
+        $("lookup-index").value = example.index;
+        calculate();
+      }));
+      calculate();
+    })();
+  </script>
+
+<script>
+(()=>{
+  const key='netvaerksvaerkstedet-theme';
+  let channel=null;
+  try{channel=new BroadcastChannel(key);channel.onmessage=e=>apply(e.data==='dark',false)}catch{}
+  function apply(dark,save=true){
+    document.body.classList.toggle('dark-mode',dark);
+    const button=document.getElementById('themeToggle');
+    if(!button)return;
+    button.setAttribute('aria-pressed',String(dark));
+    button.setAttribute('aria-label',dark?'Skift til lys tilstand':'Skift til mørk tilstand');
+    const icon=document.getElementById('themeIcon');
+    const label=document.getElementById('themeLabel');
+    if(icon)icon.textContent=dark?'☀':'◐';
+    if(label)label.textContent=dark?'Lys tilstand':'Mørk tilstand';
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.content=dark?'#111b2b':'#edf3fa';
+    if(save){try{localStorage.setItem(key,dark?'dark':'light')}catch{}try{channel?.postMessage(dark?'dark':'light')}catch{}}
+  }
+  let initial=false;
+  try{initial=localStorage.getItem(key)==='dark'}catch{}
+  const page=document.body.dataset.page;
+  document.querySelectorAll('.site-link[data-page]').forEach(link=>{
+    const active=link.dataset.page===page;
+    link.classList.toggle('active',active);
+    if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+  });
+  apply(initial,false);
+  document.getElementById('themeToggle')?.addEventListener('click',()=>apply(!document.body.classList.contains('dark-mode')));
+  window.addEventListener('storage',e=>{if(e.key===key)apply(e.newValue==='dark',false)});
+})();
+</script>
+</body>
+</html>
