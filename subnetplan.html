@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf3fa">
+  <title>Subnetplanlægger · Netværksværkstedet</title>
+  <style>
+    :root{color-scheme:light;--ink:#17263d;--muted:#60748e;--line:rgba(255,255,255,.82);--blue:#2878db;--green:#16774a;--red:#b63445;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;position:relative;isolation:isolate;overflow-x:hidden;color:var(--ink);background:linear-gradient(145deg,#eaf2fb 0%,#f7f8fc 46%,#edf4f6 100%)}body:before,body:after{content:"";position:fixed;z-index:-1;width:42vw;height:42vw;min-width:340px;min-height:340px;border-radius:50%;filter:blur(70px);opacity:.42;pointer-events:none}body:before{top:-16vw;left:-9vw;background:radial-gradient(circle,#9bd9ff 0%,#a6c8ff 35%,transparent 72%)}body:after{right:-12vw;bottom:-17vw;background:radial-gradient(circle,#b8eddc 0%,#c7dcff 38%,transparent 72%)}
+    .wrap{position:relative;z-index:1;max-width:1120px;padding:32px 24px 58px;margin:0 auto}.topline{display:flex;align-items:center;gap:10px;color:#386b9d;font-size:.74rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.brand-home{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.logo{width:32px;height:32px;flex:none;border:1px solid rgba(255,255,255,.85);border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.72);box-shadow:0 4px 14px #667d9a24;color:#2464a4;font-size:17px;font-weight:800;backdrop-filter:blur(12px)}
+    .theme-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.92);border-radius:999px;background:rgba(255,255,255,.6);color:#395a7f;font:650 .8rem -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;box-shadow:0 4px 14px #667d9a18;backdrop-filter:blur(16px)}.site-nav{display:flex;flex-wrap:wrap;gap:5px;width:max-content;max-width:100%;margin:16px 0 23px;padding:5px;border:1px solid rgba(255,255,255,.86);border-radius:15px;background:rgba(255,255,255,.48);box-shadow:0 6px 22px #62789913;backdrop-filter:blur(18px)}.site-link{color:#61748c;padding:9px 14px;border:1px solid transparent;border-radius:11px;text-decoration:none;font-size:.88rem;font-weight:650}.site-link:hover{color:#244e7a;background:#ffffff65}.site-link.active{color:#fff;background:linear-gradient(180deg,#408de5,#2472ce);border-color:#ffffff72;box-shadow:0 4px 12px #397dcc42,inset 0 1px #ffffff5e}
+    .hero{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:end;margin:0 0 24px}.eyebrow{color:#2878a4;font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.04;letter-spacing:-.055em;margin:7px 0 12px;font-weight:760;color:#142641}.hero p{color:#5d7087;max-width:730px;margin:0;font-size:1rem}.hero-mark{font:750 .82rem/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:#315b86;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.56);padding:13px 16px;border-radius:16px;box-shadow:0 7px 22px #48658912;backdrop-filter:blur(18px);white-space:nowrap}
+    .layout{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start;gap:18px}.card{min-width:0;background:rgba(255,255,255,.59);border:1px solid rgba(255,255,255,.88);border-radius:21px;box-shadow:0 15px 44px #405d7c18,0 2px 8px #4662810b,inset 0 1px #ffffffad;backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25)}.form-card{padding:21px;position:sticky;top:16px}.card-title{font-size:1rem;font-weight:760;margin:0 0 16px;color:#1b2f4b}.field{margin:0 0 15px}.field label{display:block;color:#344a65;font-size:.84rem;font-weight:700;margin-bottom:6px}.field input,.field select{width:100%;height:44px;padding:0 12px;border:1px solid rgba(137,160,188,.32);border-radius:12px;background:rgba(255,255,255,.78);color:#152943;font:550 1rem ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:inset 0 1px 2px #526b8710,0 2px 6px #526b8708}.field input:focus,.field select:focus{border-color:#6aa7eb;box-shadow:0 0 0 4px #4e97e927,0 3px 10px #50719a12;outline:0}.hint{margin:6px 0 0;color:#687d96;font-size:.75rem}.button{width:100%;height:45px;border:1px solid #ffffff72;border-radius:11px;background:linear-gradient(180deg,#408de5,#2472ce);color:#fff;font-weight:750;box-shadow:0 4px 12px #397dcc42,inset 0 1px #ffffff5e;cursor:pointer}.button:hover{background:linear-gradient(180deg,#347fd3,#1e66bb)}.examples{display:flex;gap:7px;margin:0 0 15px}.chip,.small-button{border:1px solid rgba(255,255,255,.9);border-radius:9px;background:linear-gradient(180deg,#fff,#edf5ff);color:#2669ad;box-shadow:0 3px 9px #42658b18;padding:7px 10px;font-size:.75rem;font-weight:700;cursor:pointer}.chip:hover,.small-button:hover{background:#fff}.note{margin:15px 0 0;padding:12px 13px;border:1px solid rgba(255,255,255,.8);border-left:3px solid #57a9a7;border-radius:5px 13px 13px 5px;background:rgba(235,248,247,.54);color:#506981;font-size:.78rem}.note strong{color:#087d81}.error{display:none;margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#fff0f0;color:#a53337;font-size:.8rem}.error.show{display:block}
+    .results{min-width:0}.summary{padding:19px 21px}.summary-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.summary h2,.table-title{margin:0;color:#1b2f4b;font-size:1rem;letter-spacing:-.02em}.network-caption{margin-top:5px;color:#687d96;font-size:.83rem}.pill{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:7px 10px;border-radius:999px;background:#eaf7f1;color:#16774a;font-size:.72rem;font-weight:750}.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#20a36f}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(133,155,183,.17);border-bottom:1px solid rgba(133,155,183,.17);margin:16px -21px 0}.stat{padding:13px 15px;border-right:1px solid rgba(133,155,183,.17);min-width:0}.stat:last-child{border:0}.stat-label{color:#71839a;font-size:.65rem;font-weight:750;letter-spacing:.05em;text-transform:uppercase}.stat-value{margin-top:4px;color:#1d3c62;font-size:1rem;font-weight:780;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.stat-sub{margin-top:2px;color:#71839a;font-size:.68rem}.correction{margin:14px 0 0;padding:12px 14px;border:1px solid rgba(255,255,255,.9);border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(245,249,255,.58));color:#506981;font-size:.82rem}.correction strong{color:#087d81}.tables{display:grid;gap:16px;margin-top:16px}.table-card{overflow:hidden}.table-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px}.table-header p{margin:4px 0 0;color:#687d96;font-size:.76rem}.table-actions{display:flex;align-items:center;gap:10px}.table-wrap{overflow:auto;border-top:1px solid rgba(133,155,183,.17);background:rgba(255,255,255,.42)}table{width:100%;border-collapse:collapse;min-width:820px;color:#354e6b;font-size:.78rem}thead{background:rgba(240,246,253,.74);color:#71839a;text-align:left;font-size:.67rem;text-transform:uppercase;letter-spacing:.045em}th,td{padding:10px 12px;border-bottom:1px solid rgba(133,155,183,.17);font-variant-numeric:tabular-nums}th:first-child,td:first-child{padding-left:17px}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:rgba(250,251,255,.78)}td:first-child{color:#60748e;font-weight:750}.mono{font: .76rem ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}.blocked{background:#b54236!important;color:#fff!important;text-align:center;font-size:.68rem;font-weight:750}.caption{padding:10px 18px 15px;color:#71839a;font-size:.74rem}.footer{margin-top:20px;text-align:center;color:#71839a;font-size:.76rem}
+    body.dark-mode{color-scheme:dark;color:#e5edf8;background:linear-gradient(145deg,#101726 0%,#111b2b 48%,#101e27 100%)}body.dark-mode:before{opacity:.27;background:radial-gradient(circle,#284c79 0%,#263d6e 35%,transparent 72%)}body.dark-mode:after{opacity:.23;background:radial-gradient(circle,#1e625e 0%,#2a4674 38%,transparent 72%)}body.dark-mode .topline{color:#a6c8ed}body.dark-mode .logo{border-color:#ffffff20;background:#ffffff12;color:#b9d8fa}body.dark-mode .theme-toggle{border-color:#ffffff24;background:#ffffff12;color:#d9e8fb}body.dark-mode .hero h1{color:#f0f5fc}body.dark-mode .hero p,body.dark-mode .network-caption,body.dark-mode .hint,body.dark-mode .table-header p,body.dark-mode .caption,body.dark-mode .footer,body.dark-mode .stat-sub{color:#a8b8cd}body.dark-mode .hero-mark{color:#b4cee9;border-color:#ffffff20;background:#ffffff10}body.dark-mode .card{background:rgba(19,31,49,.78);border-color:#ffffff20;box-shadow:0 18px 45px #0004,inset 0 1px #ffffff16}body.dark-mode .card-title,body.dark-mode .summary h2,body.dark-mode .table-title{color:#e9f1fb}body.dark-mode .field label{color:#c6d4e6}body.dark-mode .field input,body.dark-mode .field select{border-color:#ffffff25;background:rgba(9,17,29,.72);color:#edf4fd}body.dark-mode .chip,body.dark-mode .small-button{border-color:#ffffff24;background:linear-gradient(180deg,#263953,#1b2c43);color:#b9d9ff}body.dark-mode .note{border-color:#ffffff18;border-left-color:#58b7ae;background:#12313a99;color:#bfd0e0}body.dark-mode .note strong,body.dark-mode .correction strong{color:#8be3d7}body.dark-mode .stat-label,body.dark-mode .stat-sub{color:#a8b8cd}body.dark-mode .stat-value{color:#e4f0ff}body.dark-mode .correction{border-color:#ffffff20;background:linear-gradient(145deg,rgba(35,51,73,.8),rgba(22,35,55,.72));color:#c2d0e1}body.dark-mode .table-wrap{border-color:#ffffff20;background:#0d1929a8}body.dark-mode table{color:#cbd8e8}body.dark-mode thead{background:#ffffff0b;color:#9eb2ca}body.dark-mode th,body.dark-mode td{border-bottom-color:#ffffff16}body.dark-mode tbody tr:hover{background:#ffffff08}body.dark-mode td:first-child{color:#cbd8e8}body.dark-mode .blocked{background:#a5322d!important;color:#fff!important}body.dark-mode .site-nav{border-color:#ffffff1c;background:#ffffff0b}body.dark-mode .site-link{color:#a8b8cd}body.dark-mode .site-link:hover{color:#e8f2ff;background:#ffffff12}body.dark-mode .site-link.active{color:#fff;background:linear-gradient(180deg,#438fe5,#2169be);border-color:#ffffff2e}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #438ee0;outline-offset:3px}@media(max-width:900px){.layout{grid-template-columns:1fr}.form-card{position:static}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid rgba(133,155,183,.17)}}@media(max-width:720px){.wrap{padding:24px 15px 40px}.hero{grid-template-columns:1fr}.hero-mark{display:none}.form-card{padding:18px}.summary{padding:17px}.stats{margin-inline:-17px}.table-header{align-items:flex-start;flex-direction:column}.table-actions{align-self:flex-end}.site-nav{width:100%;overflow:auto;flex-wrap:nowrap}.site-link{white-space:nowrap;padding-inline:11px}}@media(max-width:420px){.topline{gap:7px;font-size:.67rem;letter-spacing:.08em}.theme-toggle{gap:5px;padding:7px 9px;font-size:.72rem}.summary-head{flex-direction:column}.pill{align-self:flex-start}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body data-page="subnetplan">
+  <main class="wrap">
+    <div class="topline"><a class="brand-home" href="index.html"><span class="logo">&amp;</span><span>Netværksværkstedet</span></a><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Skift til mørk tilstand"><span id="themeIcon" aria-hidden="true">◐</span><span id="themeLabel">Mørk tilstand</span></button></div>
+    <nav class="site-nav" aria-label="Navigation mellem værktøjer"><a class="site-link" data-page="home" href="index.html">Hjem</a><a class="site-link" data-page="subnetberegner" href="subnetberegner.html">Subnetberegner</a><a class="site-link" data-page="subnetting" href="subnetting-app.html">Subnetting visuelt</a><a class="site-link" data-page="netvaerksadresse" href="netvaerksadresse.html">Netværksadresse</a><a class="site-link" data-page="subnetplan" href="subnetplan.html">Subnetplanlægger</a></nav>
+    <header class="hero"><div><div class="eyebrow">IPv4 · opgaveskema</div><h1>Subnetplanlægger</h1><p>Ret netværksgrænsen, del et /20-net i /24-net, og få adresserne sat ind i tabellerne fra opgavearket.</p></div><div class="hero-mark">/20 → 16 × /24 → /30 eller /31</div></header>
+    <div class="layout">
+      <aside class="card form-card" aria-labelledby="input-heading">
+        <h2 class="card-title" id="input-heading">Indtast opgaven</h2>
+        <form id="calc-form" novalidate>
+          <div class="examples"><button class="chip" type="button" id="example-button">Brug eksemplet</button></div>
+          <div class="field"><label for="network">Netværk og præfiks</label><input id="network" name="network" value="172.20.10.0/20" inputmode="decimal" autocomplete="off" aria-describedby="network-hint"><p class="hint" id="network-hint">Skriv fx 172.20.10.0/20. Præfiks /16 til /24 understøttes.</p></div>
+          <div class="field"><label for="subnet-index">/24-net til videre opdeling</label><input id="subnet-index" name="subnet-index" type="number" min="0" max="15" value="0" inputmode="numeric" aria-describedby="subnet-hint"><p class="hint" id="subnet-hint">Subnet 0 er det første /24-net i blokken.</p></div>
+          <div class="field"><label for="wan-prefix">WAN-metode</label><select id="wan-prefix" name="wan-prefix" aria-describedby="wan-hint"><option value="30">/30 · opgavearkets klassiske metode</option><option value="31">/31 · punkt-til-punkt (RFC 3021)</option></select><p class="hint" id="wan-hint">/31 bruger kun 2 adresser pr. routerforbindelse, hvis udstyret understøtter det.</p></div>
+          <button class="button" type="submit">Beregn og udfyld tabeller</button>
+          <div class="error" id="error" role="alert"></div>
+          <p class="note"><strong>Gateway-regel:</strong> Routerens fa0/0/0 bruger første brugbare adresse i et LAN; PC'en får den næste. På routerforbindelser sættes adresserne på de to aktive interfaces.</p>
+        </form>
+      </aside>
+      <section class="results" id="results">
+        <section class="card summary" aria-labelledby="result-heading">
+          <div class="summary-head"><div><h2 id="result-heading">Netværksberegning</h2><div class="network-caption" id="network-caption"></div></div><div class="pill" id="status-pill">16 subnet</div></div>
+          <div class="stats">
+            <div class="stat"><div class="stat-label">Kanonisk netværk</div><div class="stat-value" id="canonical-network">172.20.0.0/20</div><div class="stat-sub">netværksadresse</div></div>
+            <div class="stat"><div class="stat-label">Subnetmaske</div><div class="stat-value" id="parent-mask">255.255.240.0</div><div class="stat-sub" id="parent-prefix">/20</div></div>
+            <div class="stat"><div class="stat-label">Adresseområde</div><div class="stat-value" id="parent-range">172.20.0.0 – 172.20.15.255</div><div class="stat-sub">inkl. netværk og broadcast</div></div>
+            <div class="stat"><div class="stat-label">Antal /24-net</div><div class="stat-value" id="subnet-count">16</div><div class="stat-sub">256 adresser i hvert net</div></div>
+          </div>
+          <div class="correction" id="correction" role="status"><strong>Rettelse af netværksgrænsen:</strong> 172.20.10.0/20 ligger i netværket 172.20.0.0/20. Første /24 er derfor 172.20.0.0/24.</div>
+        </section>
+        <div class="tables">
+          <section class="card table-card" aria-labelledby="lan-heading">
+            <div class="table-header"><div><h2 class="table-title" id="lan-heading">1 · Del /20-nettet i /24-subnet</h2><p id="lan-caption">Adresseplan til PC, standardgateway og routerens LAN-interface.</p></div><div class="table-actions"><button class="small-button" id="copy-lan" type="button">Kopiér tabel</button></div></div>
+            <div class="table-wrap"><table aria-label="Subnettabel med 16 /24-net"><thead><tr><th>subnet</th><th>network</th><th>PC'ens IP adr.</th><th>subnetmask</th><th>default gateway</th><th>fa0/0/0</th></tr></thead><tbody id="lan-rows"></tbody></table></div>
+            <div class="caption">PC'en bruger .2; routerens fa0/0/0 og PC'ens standardgateway bruger .1 i hvert /24-net.</div>
+          </section>
+          <section class="card table-card" aria-labelledby="wan-heading">
+            <div class="table-header"><div><h2 class="table-title" id="wan-heading">2 · Del et /24-net i WAN-forbindelser</h2><p id="wan-caption"></p></div><div class="table-actions"><button class="small-button" id="copy-wan" type="button">Kopiér tabel</button></div></div>
+            <div class="table-wrap"><table aria-label="WAN subnettabel med to adresser pr. routerforbindelse"><thead><tr><th>subnet</th><th>network</th><th>subnetmask</th><th>fa0/0</th><th>fa0/1</th><th>fa0/0/0</th></tr></thead><tbody id="wan-rows"></tbody></table></div>
+            <div class="caption" id="wan-footnote"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+    <footer class="footer" id="copy-status" role="status" aria-live="polite">Beregningerne kører lokalt i din browser.</footer>
+  </main>
+  <script>
+    (()=>{
+      const $=id=>document.getElementById(id);
+      const themeKey='netvaerksvaerkstedet-theme';
+      let channel=null;
+      try{channel=new BroadcastChannel(themeKey);channel.onmessage=e=>applyTheme(e.data==='dark',false)}catch{}
+      function applyTheme(dark,save){
+        document.body.classList.toggle('dark-mode',dark);
+        const b=$('themeToggle');b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Skift til lys tilstand':'Skift til mørk tilstand');
+        $('themeIcon').textContent=dark?'☀':'◐';$('themeLabel').textContent=dark?'Lys tilstand':'Mørk tilstand';
+        document.querySelector('meta[name="theme-color"]').content=dark?'#111b2b':'#edf3fa';
+        if(save){try{localStorage.setItem(themeKey,dark?'dark':'light')}catch{}try{channel?.postMessage(dark?'dark':'light')}catch{}}
+      }
+      let dark=false;try{dark=localStorage.getItem(themeKey)==='dark'}catch{}
+      document.querySelectorAll('.site-link[data-page]').forEach(a=>{const on=a.dataset.page===document.body.dataset.page;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page')});
+      applyTheme(dark,false);$('themeToggle').addEventListener('click',()=>applyTheme(!document.body.classList.contains('dark-mode'),true));
+      window.addEventListener('storage',e=>{if(e.key===themeKey)applyTheme(e.newValue==='dark',false)});
+
+      function parseInput(value){
+        const m=value.trim().match(/^(\d{1,3}(?:\.\d{1,3}){3})\s*\/\s*(\d{1,2})$/);
+        if(!m)return null;
+        const octets=m[1].split('.').map(Number),prefix=Number(m[2]);
+        if(octets.some(n=>n<0||n>255)||prefix<0||prefix>32)return null;
+        return {address:octets.reduce((n,x)=>n*256+x,0),prefix,ip:m[1]};
+      }
+      function ipString(n){return [Math.floor(n/16777216)%256,Math.floor(n/65536)%256,Math.floor(n/256)%256,n%256].join('.')}
+      function maskString(prefix){return ipString(4294967296-2**(32-prefix))}
+      function fail(message){$('error').textContent=message;$('error').classList.add('show')}
+      function clearError(){$('error').textContent='';$('error').classList.remove('show')}
+      function render(){
+        clearError();
+        const parsed=parseInput($('network').value);
+        if(!parsed)return fail('Skriv en gyldig IPv4-adresse med et CIDR-præfiks, fx 172.20.10.0/20.');
+        if(parsed.prefix<16||parsed.prefix>24)return fail('Præfikset skal være mellem /16 og /24, så tabellen kan vise et overskueligt antal /24-subnet.');
+        const networkSize=2**(32-parsed.prefix),base=Math.floor(parsed.address/networkSize)*networkSize;
+        const count=2**(24-parsed.prefix),index=Number($('subnet-index').value);
+        if(!Number.isInteger(index)||index<0||index>=count)return fail('Vælg et /24-subnetnummer mellem 0 og '+(count-1)+'.');
+        const last=base+networkSize-1;
+        $('canonical-network').textContent=ipString(base)+'/'+parsed.prefix;
+        $('parent-mask').textContent=maskString(parsed.prefix);
+        $('parent-prefix').textContent='/'+parsed.prefix+' · '+(32-parsed.prefix)+' hostbits';
+        $('parent-range').textContent=ipString(base)+' – '+ipString(last);
+        $('subnet-count').textContent=count.toLocaleString('da-DK');
+        $('status-pill').textContent=count.toLocaleString('da-DK')+' × /24';
+        $('network-caption').textContent=parsed.ip+'/'+parsed.prefix+' normaliseret til netværksgrænsen';
+        $('subnet-index').max=count-1;
+        $('subnet-hint').textContent='Skriv et nummer fra 0 til '+(count-1)+'. Subnet 0 er det første /24-net i blokken.';
+        const normalized=ipString(base);
+        if(parsed.address!==base){
+          $('correction').innerHTML='<strong>Rettelse af netværksgrænsen:</strong> '+parsed.ip+'/'+parsed.prefix+' ligger i netværket '+normalized+'/'+parsed.prefix+'. Første /24 er derfor '+normalized+'/24.';
+        }else{
+          $('correction').innerHTML='<strong>Netværksgrænsen er korrekt:</strong> '+normalized+'/'+parsed.prefix+' opdeles i '+count+' sammenhængende /24-net.';
+        }
+        const lanRows=[];
+        for(let i=0;i<count;i++){
+          const start=base+i*256;
+          lanRows.push('<tr><td>'+i+'</td><td class="mono">'+ipString(start)+'</td><td class="mono">'+ipString(start+2)+'</td><td class="mono">255.255.255.0</td><td class="mono">'+ipString(start+1)+'</td><td class="mono">'+ipString(start+1)+'</td></tr>');
+        }
+        $('lan-rows').innerHTML=lanRows.join('');
+        const wanBase=base+index*256,wanNetwork=ipString(wanBase),wanPrefix=Number($('wan-prefix').value),blockSize=2**(32-wanPrefix);
+        $('wan-caption').textContent='Valgt net: subnet '+index+' · '+wanNetwork+'/24 · 12 routerforbindelser med to adresser pr. link.';
+        $('wan-footnote').textContent=wanPrefix===30
+          ?'Hver routerforbindelse bruger et /30-net (4 adresser, hvoraf 2 kan tildeles interfaces). Det er den klassiske metode, som opgavearket forventer. De røde felter markerer et interface, der ikke indgår i den pågældende forbindelse. RFC 3021 tillader /31 på punkt-til-punkt-links, hvis udstyret understøtter det.'
+          :'Hver routerforbindelse bruger et /31-net med præcis to endpoint-adresser. RFC 3021 definerer, at begge adresser kan bruges på punkt-til-punkt-links. De røde felter markerer et interface, der ikke indgår i forbindelsen.';
+        const wanRows=[];
+        for(let i=0;i<12;i++){
+          const start=wanBase+i*blockSize,one=ipString(start+(wanPrefix===30?1:0)),two=ipString(start+(wanPrefix===30?2:1));
+          let cells;
+          if(i===5)cells='<td class="mono">'+one+'</td><td class="blocked" aria-label="Interface ikke tilsluttet">—</td><td class="mono">'+two+'</td>';
+          else if(i===6)cells='<td class="blocked" aria-label="Interface ikke tilsluttet">—</td><td class="mono">'+one+'</td><td class="mono">'+two+'</td>';
+          else cells='<td class="mono">'+one+'</td><td class="mono">'+two+'</td><td class="blocked" aria-label="Interface ikke tilsluttet">—</td>';
+          wanRows.push('<tr><td>'+i+'</td><td class="mono">'+ipString(start)+'</td><td class="mono">'+maskString(wanPrefix)+'</td>'+cells+'</tr>');
+        }
+        $('wan-rows').innerHTML=wanRows.join('');
+        return true;
+      }
+      function tsv(bodyId){
+        const table=$(bodyId).closest('.table-card').querySelector('table');
+        return Array.from(table.querySelectorAll('tr')).map(row=>Array.from(row.querySelectorAll('th,td')).map(cell=>cell.classList.contains('blocked')?'':cell.textContent.trim()).join('\t')).join('\n');
+      }
+      async function copyTable(table){
+        const value=tsv(table);
+        try{await navigator.clipboard.writeText(value);$('copy-status').textContent='Tabellen er kopieret. Du kan indsætte den i Excel eller Sheets.'}
+        catch{
+          const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();
+          const ok=document.execCommand('copy');field.remove();$('copy-status').textContent=ok?'Tabellen er kopieret. Du kan indsætte den i Excel eller Sheets.':'Kopiering blev blokeret af browseren.';
+        }
+      }
+      $('calc-form').addEventListener('submit',e=>{e.preventDefault();render()});
+      $('example-button').addEventListener('click',()=>{$('network').value='172.20.10.0/20';$('subnet-index').value='0';render()});
+      $('subnet-index').addEventListener('change',render);
+      $('wan-prefix').addEventListener('change',render);
+      $('copy-lan').addEventListener('click',()=>copyTable('lan-rows').catch(()=>{}));
+      $('copy-wan').addEventListener('click',()=>copyTable('wan-rows').catch(()=>{}));
+      render();
+    })();
+  </script>
+</body>
+</html>
